@@ -44,10 +44,7 @@ class EscalationReason(str, Enum):
     AMBIGUOUS_POLICY_COVERAGE = "ambiguous_policy_coverage"
     HIGH_CLAIM_VALUE = "high_claim_value"
     LOW_CONFIDENCE_EXTRACTION = "low_confidence_extraction"
-    CONFLICTING_SIGNALS = "conflicting_signals"
-    MANUAL_REVIEW_REQUESTED = "manual_review_requested"
     INSUFFICIENT_FRAUD_DATA = "insufficient_fraud_data"
-    PROCESSING_ERROR = "processing_error"
 
 
 class EscalationQueue(str, Enum):

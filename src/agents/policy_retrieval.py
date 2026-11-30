@@ -19,7 +19,7 @@ from qdrant_client import QdrantClient
 from src.config import config
 from src.embeddings import embed_query
 from src.schemas import ExtractedClaim, PolicyClause, PolicyRetrievalResult
-from src.text_utils import GENERIC_STOPWORDS, load_domain_stopwords
+from src.text_utils import GENERIC_STOPWORDS, load_domain_stopwords, tokenize
 from rank_bm25 import BM25Okapi
 
 
@@ -197,7 +197,7 @@ def search_bm25(
     appear explicitly.
     '''
     
-    tokens = [t for t in query.split() if t.lower() not in stopwords]
+    tokens = [t for t in tokenize(query) if t not in stopwords]
     scores = bm25.get_scores(tokens) # type: ignore
     max_score: float64 | float = max(scores) if len(scores) else 0.0
 

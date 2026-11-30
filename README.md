@@ -157,7 +157,7 @@ variables (see `.env.example`):
 | `LLM_CHOICES`                                                                                | Models users may pick in the UI, as `provider:model` |
 | `REVIEWS_DATABASE_URL`                                                                       | Postgres URL for the adjudicator queue; SQLite when empty |
 | `EMBEDDING_MODEL`                                                                            | Embedding model for policy document retrieval |
-| `DATA_DIR`, `POLICY_DOCS_DIR`, `QDRANT_PATH`, `QDRANT_COLLECTION_NAME`, `RAW_CLAIMS_DATASET` | Data paths                                   |
+| `QDRANT_PATH`, `QDRANT_COLLECTION_NAME`, `RAW_CLAIMS_DATASET` | Data paths                                   |
 | `FRAUD_MODEL_PATH`                                                                           | Path to the trained fraud classifier         |
 
 Decision boundaries (fraud auto-escalate threshold, auto-approve ceiling,

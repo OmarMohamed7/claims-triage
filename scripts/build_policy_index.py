@@ -20,7 +20,7 @@ from rank_bm25 import BM25Okapi
 from scripts.chunk.chunk import PolicyChunk, RecursiveChunker, StructureAwareChunker
 from src.config import config
 from src.embeddings import embed_documents
-from src.text_utils import GENERIC_STOPWORDS, derive_domain_stopwords, save_domain_stopwords
+from src.text_utils import GENERIC_STOPWORDS, derive_domain_stopwords, save_domain_stopwords, tokenize
 
 POLICIES_PATH = "data/policy_docs/"
 
@@ -65,7 +65,7 @@ def build_index(chunks: list[PolicyChunk]) -> None:
 
     domain_stopwords = derive_domain_stopwords(texts)
     stopwords = GENERIC_STOPWORDS | domain_stopwords
-    tokenized_corpus = [[t for t in text.split() if t.lower() not in stopwords] for text in texts]
+    tokenized_corpus = [[t for t in tokenize(text) if t not in stopwords] for text in texts]
     # BM25 (Best Matching 25) is a classic ranking algorithm used by search engines to score and rank documents based on exact keyword matches
     bm25 = BM25Okapi(tokenized_corpus)
 

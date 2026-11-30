@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
@@ -14,6 +15,10 @@ DOMAIN_STOPWORDS_FILENAME = "domain_stopwords.json"
 DOMAIN_STOPWORD_DOC_FREQ_THRESHOLD = 0.6
 
 
+def tokenize(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+
 def derive_domain_stopwords(texts: list[str]) -> frozenset[str]:
     """Words near-universal in this specific corpus (e.g. "coverage",
     appearing in most policy chunks) even though they're real English
@@ -21,7 +26,7 @@ def derive_domain_stopwords(texts: list[str]) -> frozenset[str]:
     """
     doc_freq: dict[str, int] = {}
     for text in texts:
-        for token in {t.lower() for t in text.split() if t.lower() not in GENERIC_STOPWORDS}:
+        for token in {t for t in tokenize(text) if t not in GENERIC_STOPWORDS}:
             doc_freq[token] = doc_freq.get(token, 0) + 1
 
     n_docs = len(texts)

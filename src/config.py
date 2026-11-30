@@ -39,9 +39,6 @@ class Thresholds:
     
     max_clarification_rounds: int = 2
 
-    # Top-k results to retrieve from Qdrant and BM25 for policy retrieval
-    top_k_policy_retrieval: int = 5
-
 
 @dataclass
 class ModelConfig:
@@ -70,9 +67,6 @@ class ModelConfig:
 
 @dataclass
 class PathConfig:
-    data_dir: str = os.getenv("DATA_DIR", "data")
-    model_dir: str = os.getenv("MODEL_DIR",  "models")
-    policy_docs_dir: str = os.getenv("POLICY_DOCS_DIR", "data/policy_docs")
     qdrant_path: str = os.getenv("QDRANT_PATH", "data/qdrant")
     qdrant_collection_name: str = os.getenv("QDRANT_COLLECTION_NAME", "policy_clauses")
     reviews_database_url: str = os.getenv("REVIEWS_DATABASE_URL", "")
