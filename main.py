@@ -8,7 +8,10 @@ from typing import Awaitable, Callable
 from uuid import uuid4
 
 import uvicorn
+from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.types import Command
+from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi_swagger_ui_theme import setup_swagger_ui_theme
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -54,16 +57,41 @@ def check_artifacts() -> None:
         raise RuntimeError("Missing artifacts: " + "; ".join(missing))
 
 
+def purge_old_checkpoints(pool: ConnectionPool, saver: PostgresSaver, days: int) -> None:
+    with pool.connection() as conn:
+        old = conn.execute(
+            "SELECT thread_id FROM checkpoints GROUP BY thread_id "
+            "HAVING max((checkpoint->>'ts')::timestamptz) < now() - make_interval(days => %s)",
+            (days,),
+        ).fetchall()
+    for row in old:
+        saver.delete_thread(row["thread_id"])
+
+
 @asynccontextmanager
 async def app_lifespan(app: FastAPI):
     check_artifacts()
     load_model()
     load_claims()
-    app.state.pipeline = build_pipeline()
+    pool = None
+    checkpointer = None
+    if config.paths.reviews_database_url:
+        pool = ConnectionPool(
+            config.paths.reviews_database_url,
+            kwargs={"autocommit": True, "prepare_threshold": None, "row_factory": dict_row},
+            check=ConnectionPool.check_connection,
+            open=True,
+        )
+        checkpointer = PostgresSaver(pool)  # type: ignore[arg-type]
+        checkpointer.setup()
+        purge_old_checkpoints(pool, checkpointer, config.api.checkpoint_retention_days)
+    app.state.pipeline = build_pipeline(checkpointer)
     app.state.reviews = ReviewStore(config.paths.reviews_db, config.paths.reviews_database_url)
     print(f"Hello from Claims Triage \nApp Version: {config.VERSION}\n")
     yield
     del app.state.pipeline
+    if pool:
+        pool.close()
 
 
 app = FastAPI(docs_url=None, lifespan=app_lifespan)
@@ -152,7 +180,7 @@ def _run(
     submission_id: str,
     custom_llm: CustomLLM | None,
 ) -> PipelineState:
-    with custom_llm_for(submission_id, custom_llm):
+    with custom_llm_for(custom_llm):
         result = request.app.state.pipeline.invoke(payload, thread_config(submission_id))
     state = PipelineState(**result)
     if state.escalation_packet:

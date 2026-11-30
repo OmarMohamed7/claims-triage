@@ -61,7 +61,7 @@ deploy_api() {
   fi
 
   gcloud run services update "$API_SERVICE" --region "$REGION" --project "$PROJECT" \
-    --memory 2Gi --cpu-boost --max-instances 1 \
+    --memory 2Gi --cpu-boost --max-instances 2 \
     --update-env-vars "^|^LLM_PROVIDER=groq|LLM_MODEL=$llm_model|RATE_LIMIT=10/minute|LLM_CHOICES=$choices|DEEPSEEK_BASE_URL=$deepseek_url" \
     --update-secrets "$secrets"
 }

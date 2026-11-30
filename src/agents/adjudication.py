@@ -136,7 +136,7 @@ def apply_rule(
         return AdjudicationDecision(
             submission_id= claim.submission_id,
             status= DecisionStatus.ESCALATED,
-            reasoning= "".join(reasons),
+            reasoning=" ".join(reasons),
             # dict.fromkeys dedupes while preserving order -- multiple rules
             # (e.g. low retrieval confidence and is_covered=False/None) can
             # map to the same EscalationReason.

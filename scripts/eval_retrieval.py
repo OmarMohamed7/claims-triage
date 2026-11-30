@@ -1,11 +1,11 @@
 import json
-import sys
 from pathlib import Path
 
 from src.agents.policy_retrieval import load_index, retrieve_policy
 from src.schemas import ExtractedClaim
 
 CASES_PATH = Path("data/eval/retrieval_cases.json")
+OUT_PATH = Path("data/eval/retrieval_last_run.json")
 
 
 def evaluate(cases: list[dict]) -> dict:
@@ -71,8 +71,8 @@ def main() -> None:
         print("\nmisses:")
         for r in failures:
             print(f"- {r['id']}: expected {r['expected']}, got {r['returned'][:3]}")
-    if "--json" in sys.argv:
-        Path("data/eval/last_run.json").write_text(json.dumps(summary, indent=2))
+    OUT_PATH.write_text(json.dumps(summary, indent=2))
+    print(f"\nsaved to {OUT_PATH}")
 
 
 if __name__ == "__main__":

@@ -109,19 +109,20 @@ def test_low_extraction_confidence_skips_fraud_and_policy(patched):
     assert result["escalation_packet"] is not None
 
 
-def test_intake_error_denies_with_errors(patched):
+def test_intake_error_escalates_with_errors(patched):
     def boom(s):
         raise RuntimeError("bad json")
 
     patched.setattr(graph, "extract_claim", boom)
     result = _run()
     assert result["errors"] == ["intake: bad json"]
-    assert result["decision"].status == DecisionStatus.DENIED
+    assert result["decision"].status == DecisionStatus.ESCALATED
+    assert result["decision"].escalation_reasons == [EscalationReason.PROCESSING_ERROR]
     assert "bad json" in result["decision"].reasoning
-    assert result.get("escalation_packet") is None
+    assert result["escalation_packet"].queue == EscalationQueue.ADJUDICATOR
 
 
-def test_fraud_error_denies_after_parallel_branches(patched):
+def test_fraud_error_escalates_after_parallel_branches(patched):
     def boom(c):
         raise RuntimeError("model missing")
 
@@ -129,19 +130,19 @@ def test_fraud_error_denies_after_parallel_branches(patched):
     result = _run()
     assert result["errors"] == ["fraud_risk: model missing"]
     assert result["policy_result"] is not None
-    assert result["decision"].status == DecisionStatus.DENIED
-    assert result.get("escalation_packet") is None
+    assert result["decision"].status == DecisionStatus.ESCALATED
+    assert result["escalation_packet"] is not None
 
 
-def test_adjudication_error_denies(patched):
+def test_adjudication_error_escalates(patched):
     def boom(c, p, f):
         raise RuntimeError("llm down")
 
     patched.setattr(graph, "adjudicate", boom)
     result = _run()
     assert result["errors"] == ["adjudication: llm down"]
-    assert result["decision"].status == DecisionStatus.DENIED
-    assert result.get("escalation_packet") is None
+    assert result["decision"].status == DecisionStatus.ESCALATED
+    assert result["escalation_packet"] is not None
 
 
 def test_missing_input_is_recorded_not_raised(patched, caplog):
@@ -149,8 +150,8 @@ def test_missing_input_is_recorded_not_raised(patched, caplog):
     patched.setattr(graph, "retrieve_policy", lambda c: None)
     result = _run()
     assert result["errors"] == ["adjudication: missing policy_result"]
-    assert result["decision"].status == DecisionStatus.DENIED
-    assert result.get("escalation_packet") is None
+    assert result["decision"].status == DecisionStatus.ESCALATED
+    assert result["escalation_packet"] is not None
     assert "adjudication failed for submission s1" in caplog.text
 
 
@@ -226,3 +227,24 @@ def test_still_missing_after_max_rounds_escalates(patched):
     assert result["decision"].escalation_reasons == [
         EscalationReason.LOW_CONFIDENCE_EXTRACTION
     ]
+
+
+def test_custom_llm_reaches_parallel_nodes_and_is_cleared(patched):
+    from src.schemas import CustomLLM
+
+    seen = {}
+
+    def spy(name, result):
+        def fn(c):
+            seen[name] = graph._request_llm.get()
+            return result
+
+        return fn
+
+    patched.setattr(graph, "score_fraud_risk", spy("fraud", _fraud()))
+    patched.setattr(graph, "retrieve_policy", spy("policy", _policy()))
+    custom = CustomLLM(provider="groq", model="m", api_key="sk-x")
+    with graph.custom_llm_for(custom):
+        _run()
+    assert seen["fraud"] is custom and seen["policy"] is custom
+    assert graph._request_llm.get() is None

@@ -77,6 +77,7 @@ class PathConfig:
 @dataclass
 class ApiConfig:
     rate_limit: str = os.getenv("RATE_LIMIT", "10/minute")
+    checkpoint_retention_days: int = int(os.getenv("CHECKPOINT_RETENTION_DAYS", "2"))
 
 
 @dataclass

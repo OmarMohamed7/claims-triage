@@ -1,9 +1,11 @@
 import logging
 import time
 from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import wraps
 from typing import Callable, TypeVar
 
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
@@ -28,17 +30,16 @@ T = TypeVar("T")
 logger = logging.getLogger(__name__)
 
 
-_custom_llms: dict[str, CustomLLM] = {}
+_request_llm: ContextVar[CustomLLM | None] = ContextVar("request_llm", default=None)
 
 
 @contextmanager
-def custom_llm_for(submission_id: str, custom: CustomLLM | None):
-    if custom is not None:
-        _custom_llms[submission_id] = custom
+def custom_llm_for(custom: CustomLLM | None):
+    token = _request_llm.set(custom)
     try:
         yield
     finally:
-        _custom_llms.pop(submission_id, None)
+        _request_llm.reset(token)
 
 
 def thread_config(submission_id: str) -> dict:
@@ -69,8 +70,8 @@ def _need(value: T | None, name: str) -> T:
     return value
 
 
-# Add try / catcch in every node to catch exceptions and log them, then return an error in the state. This way,
-# the graph can continue processing other nodes even if one fails.
+# Catches a node's exception, logs it and records it in state.errors instead of crashing the run.
+# The routing functions then send any claim with errors to early_escalation, so a human reviews it.
 def _node(name: str):
     def wrap(fn: Callable[[PipelineState], dict]) -> Callable[[PipelineState], dict]:
         @wraps(fn)
@@ -79,10 +80,7 @@ def _node(name: str):
             try:
                 # use_llm is a context manager in src/llm.py. It picks which LLM the agents use for one pipeline run,
                 # without changing global settings.
-                with use_llm(
-                    state.model,
-                    _custom_llms.get(state.submission.submission_id),
-                ):
+                with use_llm(state.model, _request_llm.get()):
                     result = fn(state)
                 return {**result, "logs": [f"{name}: ok ({_ms(start)} ms)"]}
             except Exception as e:
@@ -159,25 +157,21 @@ def _run_await_answer(state: PipelineState) -> dict:
 @_node("early_escalation")
 def _run_early_escalation(state: PipelineState) -> dict:
     if state.errors:
-        return {
-            "decision": AdjudicationDecision(
-                submission_id=state.submission.submission_id,
-                status=DecisionStatus.DENIED,
-                reasoning="Processing failed: " + "; ".join(state.errors),
-            )
-        }
-
-    claim = _need(state.extracted_claim, "extracted_claim")
+        reason = EscalationReason.PROCESSING_ERROR
+        reasoning = "Processing failed: " + "; ".join(state.errors)
+    else:
+        claim = _need(state.extracted_claim, "extracted_claim")
+        reason = EscalationReason.LOW_CONFIDENCE_EXTRACTION
+        reasoning = (
+            f"Claim extraction confidence ({claim.extraction_confidence:.2f}) is below "
+            f"the minimum required confidence "
+            f"({config.thresholds.min_extraction_confidence:.2f})."
+        )
     decision = AdjudicationDecision(
         submission_id=state.submission.submission_id,
         status=DecisionStatus.ESCALATED,
-        reasoning=(
-            f"Claim extraction confidence "
-            f"({claim.extraction_confidence:.2f}) is below the "
-            f"minimum required confidence "
-            f"({config.thresholds.min_extraction_confidence:.2f})."
-        ),
-        escalation_reasons=[EscalationReason.LOW_CONFIDENCE_EXTRACTION],
+        reasoning=reasoning,
+        escalation_reasons=[reason],
     )
     return {
         "decision": decision,
@@ -236,7 +230,7 @@ def _after_adjudication(state: PipelineState) -> str:
     return END
 
 
-def build_pipeline() -> (
+def build_pipeline(checkpointer: BaseCheckpointSaver | None = None) -> (
     CompiledStateGraph[PipelineState, None, PipelineState, PipelineState]
 ):
     graph: StateGraph[PipelineState] = StateGraph(state_schema=PipelineState)
@@ -271,4 +265,4 @@ def build_pipeline() -> (
     graph.add_edge("early_escalation", END)
     graph.add_edge("human_escalation", END)
 
-    return graph.compile(checkpointer=InMemorySaver())
+    return graph.compile(checkpointer=checkpointer or InMemorySaver())

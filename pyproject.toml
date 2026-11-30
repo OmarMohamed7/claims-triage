@@ -30,6 +30,7 @@ dependencies = [
     "grandalf>=0.8",
     "fastapi-swagger-ui-theme>=0.1.0",
     "psycopg[binary]>=3.3.9",
+    "langgraph-checkpoint-postgres>=3.2.1",
 ]
 [dependency-groups]
 # Dev / test

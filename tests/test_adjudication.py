@@ -170,3 +170,19 @@ def test_adjudicate_falls_back_to_llm_when_rules_ambiguous(monkeypatch):
     decision = adjudicate(claim, policy_result, fraud_result)
 
     assert decision.status == DecisionStatus.ESCALATED
+
+
+def test_apply_rule_separates_multiple_reasons_with_a_space():
+    fraud_result = make_fraud_result(
+        risk_score=config.thresholds.fraud_auto_escalate + 0.01
+    )
+    claim = make_claim(
+        claimed_amount=config.thresholds.high_value_claim_amount + 1
+    )
+
+    decision = apply_rule(claim, make_policy_result(), fraud_result)
+
+    assert decision is not None
+    assert ".The" not in decision.reasoning and ".Claim" not in decision.reasoning
+    assert len(decision.escalation_reasons) == 2
+    assert "). " in decision.reasoning

@@ -44,16 +44,18 @@ flowchart TD
   `POST /claims/{submission_id}/answer`; the answer is appended to the claim
   text and the same claim loops back to Intake. After
   `max_clarification_rounds` (2) without the fields, the claim goes to a human.
-- Paused claims live in an in-memory LangGraph checkpointer, so they are lost
-  on restart and the API must run as a single instance (the deploy script sets
-  `--max-instances 1`).
+- Paused claims are saved by a LangGraph checkpointer in the same Postgres
+  database as the adjudicator queue (`REVIEWS_DATABASE_URL`), so they survive
+  restarts and work across instances. With that variable empty it falls back to
+  memory, and paused claims are lost on restart.
 - If Intake fails or its confidence is below the minimum, the claim goes
   straight to Human Escalation, since fraud and policy results on unreliable
   fields would be meaningless.
 - High fraud risk never skips ahead or auto-denies. It is an input to
   Adjudication, which escalates the claim.
-- A failure in any step is recorded in `state.errors`, and the claim returns a
-  `denied` decision whose reasoning lists the error, instead of being dropped.
+- A failure in any step is recorded in `state.errors`, and the claim is
+  escalated to the adjudicator queue with reason `processing_error` and the
+  error in the reasoning. A system error never denies a customer's claim.
 - Escalated claims are stored in the adjudicator queue (SQLite, or Postgres when
   `REVIEWS_DATABASE_URL` is set) where a reviewer accepts or refuses them.
 - Each packet carries a `queue`: `fraud_review` when the reasons include
@@ -155,7 +157,8 @@ variables (see `.env.example`):
 | `LLM_PROVIDER` / `LLM_MODEL`                                                                 | LLM used by the Intake and Adjudication agents (`groq`, `gemini`, `deepseek`) |
 | `GROQ_API_KEY` / `GEMINI_API_KEY` / `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` | Credentials and endpoints per provider |
 | `LLM_CHOICES`                                                                                | Models users may pick in the UI, as `provider:model` |
-| `REVIEWS_DATABASE_URL`                                                                       | Postgres URL for the adjudicator queue; SQLite when empty |
+| `REVIEWS_DATABASE_URL`                                                                       | Postgres URL for the adjudicator queue and saved claim state; SQLite and memory when empty |
+| `CHECKPOINT_RETENTION_DAYS`                                                                  | Days to keep saved claim state before startup cleanup deletes it (default 2) |
 | `EMBEDDING_MODEL`                                                                            | Embedding model for policy document retrieval |
 | `QDRANT_PATH`, `QDRANT_COLLECTION_NAME`, `RAW_CLAIMS_DATASET` | Data paths                                   |
 | `FRAUD_MODEL_PATH`                                                                           | Path to the trained fraud classifier         |

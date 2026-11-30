@@ -1,0 +1,26 @@
+[
+  {
+    "id": "auto_collision-1",
+    "faithfulness": 0.875,
+    "answer_relevancy": 0.6065592325826518,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "response": "The claim involves a single-vehicle collision with a guardrail resulting in $3,000 in damages. According to the policy terms, a police report is required for any collision with damage exceeding $2,000, and the provided information does not indicate whether a police report was filed. Additionally, deductible and actual cash value / coverage limit details are not provided in the policy result to calculate an approved amount, requiring manual review."
+  },
+  {
+    "id": "auto_collision-2",
+    "faithfulness": 0.8333333333333334,
+    "answer_relevancy": 0.3292245355496855,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "response": "The claim involves a collision with another vehicle and damage exceeding $2,000 (claimed amount is $3,000). According to the policy claim filing requirements, a police report is required for any collision involving another vehicle or damage exceeding $2,000, but no information regarding a police report is provided in the input, making the evidence insufficient for an automatic approval."
+  },
+  {
+    "id": "auto_collision-3",
+    "faithfulness": 0.75,
+    "answer_relevancy": 0.5741597583358204,
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "response": "The claim is denied because the incident occurred while the vehicle was being used for food delivery without a commercial-use rider on file, which matches an explicit policy exclusion under collision coverage."
+  }
+]
