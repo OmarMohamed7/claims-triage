@@ -5,26 +5,32 @@
 # Output: FraudRiskResult. Unknown policy numbers are treated as new customers.
 # Next: Adjudication uses the tier: high escalates, only low can be auto-approved.
 
+import logging
+from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 import joblib
 import pandas as pd
 from sklearn.pipeline import Pipeline
 
-from src.schemas import ExtractedClaim, FraudRiskResult
 from src.config import config
+from src.schemas import ExtractedClaim, FraudRiskResult
+
+logger = logging.getLogger(__name__)
+
+MODEL_VERSION = "fraud_classifier_v1"
+
+_BASE_POLICY_PREFIX = {
+    "Liability": "LIAB",
+    "Collision": "COLL",
+    "All Perils": "ALLP",
+}
+_DROP_COLS = ["PolicyNumber", "FraudFound_P"]
 
 
-_model_cache: Pipeline | None = None
-
-
-def load_model() -> Optional[Pipeline]:
-
-    global _model_cache
-    if _model_cache is not None:
-        return _model_cache
-
+@lru_cache(maxsize=1)
+def load_model() -> Pipeline:
     model_path = Path(config.models.fraud_model_path)
 
     if not model_path.is_file():
@@ -33,14 +39,7 @@ def load_model() -> Optional[Pipeline]:
             "run scripts/train_fraud_model.py first."
         )
 
-    _model_cache = joblib.load(model_path)  # type: ignore
-    return _model_cache
-
-_BASE_POLICY_PREFIX = {
-    "Liability": "LIAB",
-    "Collision": "COLL",
-    "All Perils": "ALLP",
-}
+    return joblib.load(model_path)  # type: ignore
 
 
 def _synthetic_policy_numbers(df: pd.DataFrame) -> pd.Series:
@@ -48,40 +47,33 @@ def _synthetic_policy_numbers(df: pd.DataFrame) -> pd.Series:
     return "POL-" + prefix + "-" + df["PolicyNumber"].astype(int).astype(str).str.zfill(6)
 
 
-def lookup_policyholder_profile(policy_number: str) -> Dict[str, Any]:
+@lru_cache(maxsize=1)
+def _load_claims() -> pd.DataFrame:
+    csv_path = Path(config.paths.raw_claims_dataset)
+
+    if not csv_path.is_file():
+        raise FileNotFoundError(f"Claims dataset not found at: {csv_path.resolve()}")
+
+    df = pd.read_csv(csv_path, dtype={"PolicyNumber": str})
+    df["_policy_key"] = _synthetic_policy_numbers(df)
+    return df.drop_duplicates("_policy_key").set_index("_policy_key")
+
+
+def lookup_policyholder_profile(policy_number: str) -> dict[str, Any]:
     """
     Looks up a policyholder's historical feature profile from the raw claims dataset.
 
     Drops identification and target columns to return exactly the feature set
     expected by the fraud classification model.
     """
+    df = _load_claims()
 
-    csv_path = Path(config.paths.raw_claims_dataset)
-
-    if not csv_path.is_file():
-        raise FileNotFoundError(f"Claims dataset not found at: {csv_path.resolve()}")
-
-    df: pd.DataFrame = pd.read_csv(csv_path, dtype={"PolicyNumber": str})
-
-    DROP_COLS = ["PolicyNumber", "FraudFound_P"]
-
-    matched_row = df[_synthetic_policy_numbers(df) == policy_number]
-
-    if matched_row.empty:
-        # No history for a genuinely new policyholder is an expected,
-        # common case here -- not an error.
-        print(f"Policy number '{policy_number}' not found. Treating as a new policyholder.")
+    if policy_number not in df.index:
+        logger.info("Policy number '%s' not found. Treating as a new policyholder.", policy_number)
         return {}
 
-    profile_df = matched_row.drop(columns=[col for col in DROP_COLS if col in matched_row.columns])
-    profile_dict = profile_df.iloc[0].to_dict()
-
-    return profile_dict # type: ignore
-
-# metrics.json (models/fraud_classifier_metrics.json) is sklearn's
-# classification_report output -- no version field in it, so this is
-# hardcoded per the TODO's own fallback option. Bump alongside retraining.
-MODEL_VERSION = "fraud_classifier_v1"
+    row = df.loc[policy_number].drop(labels=_DROP_COLS, errors="ignore")
+    return row.to_dict()  # type: ignore
 
 
 def _risk_tier(risk_score: float) -> str:
@@ -92,32 +84,26 @@ def _risk_tier(risk_score: float) -> str:
     return "medium"
 
 
+def _unknown_result(claim: ExtractedClaim) -> FraudRiskResult:
+    return FraudRiskResult(
+        submission_id=claim.submission_id,
+        risk_score=0,
+        risk_tier="unknown",
+        model_version="",
+    )
+
+
 def score_fraud_risk(claim: ExtractedClaim) -> FraudRiskResult:
-
-    model: Pipeline | None = load_model()
-
-
-    if not model or not claim.policy_number:
-        return FraudRiskResult(
-            submission_id=claim.submission_id,
-            risk_score=0,
-            risk_tier="unknown",
-            model_version="",
-        )
+    if not claim.policy_number:
+        return _unknown_result(claim)
 
     profile = lookup_policyholder_profile(claim.policy_number)
-
     if not profile:
-        return FraudRiskResult(
-            submission_id=claim.submission_id,
-            risk_score=0,
-            risk_tier="unknown",
-            model_version="",
-        )
+        return _unknown_result(claim)
 
-    proba = model.predict_proba(pd.DataFrame([profile]))[0] # type: ignore
-    fraud_class_index = list(model.classes_).index(1)
-    risk_score = float(proba[fraud_class_index])
+    model = load_model()
+    proba = model.predict_proba(pd.DataFrame([profile]))[0]  # type: ignore
+    risk_score = float(proba[list(model.classes_).index(1)])
 
     return FraudRiskResult(
         submission_id=claim.submission_id,
@@ -126,4 +112,3 @@ def score_fraud_risk(claim: ExtractedClaim) -> FraudRiskResult:
         top_contributing_features=[],
         model_version=MODEL_VERSION,
     )
-    
