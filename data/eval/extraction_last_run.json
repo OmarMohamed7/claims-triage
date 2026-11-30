@@ -1,0 +1,1769 @@
+{
+  "n": 50,
+  "parse_success_rate": 1.0,
+  "field_accuracy": {
+    "claim_type": 0.84,
+    "incident_date": 0.94,
+    "claimed_amount": 0.98,
+    "claimant_name": 0.96,
+    "other_parties_involved": 0.9
+  },
+  "missing_fields_accuracy": 0.92,
+  "exact_match_rate": 0.64,
+  "rows": [
+    {
+      "id": "ex-01",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-03-14",
+        "claimed_amount": 4200.0,
+        "claimant_name": "john carter",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-03-14",
+        "claimed_amount": 4200.0,
+        "claimant_name": "john carter",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "ex-02",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_theft",
+        "incident_date": "2026-06-02",
+        "claimed_amount": 18500.0,
+        "claimant_name": "sara lopez",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_theft",
+        "incident_date": "2026-06-02",
+        "claimed_amount": 18500.0,
+        "claimant_name": "sara lopez",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "ex-03",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-01-09",
+        "claimed_amount": 6750.0,
+        "claimant_name": "ahmed hassan",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2026-01-09",
+        "claimed_amount": 6750.0,
+        "claimant_name": "ahmed hassan",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-04",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-07-21",
+        "claimed_amount": 32000.0,
+        "claimant_name": "linda brooks",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-07-21",
+        "claimed_amount": 32000.0,
+        "claimant_name": "linda brooks",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "ex-05",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-04-05",
+        "claimed_amount": 2300.0,
+        "claimant_name": "peter wong",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-04-05",
+        "claimed_amount": 2300.0,
+        "claimant_name": "peter wong",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-06",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-05-18",
+        "claimed_amount": 1850.0,
+        "claimant_name": "maria gomez",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-05-18",
+        "claimed_amount": 1850.0,
+        "claimant_name": "maria gomez",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-07",
+      "error": null,
+      "extracted": {
+        "claim_type": "liability",
+        "incident_date": "2026-02-27",
+        "claimed_amount": 9400.0,
+        "claimant_name": "karen doyle",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "liability",
+        "incident_date": "2026-02-27",
+        "claimed_amount": 9400.0,
+        "claimant_name": "karen doyle",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-08",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": null,
+        "claimed_amount": null,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "other",
+        "incident_date": null,
+        "claimed_amount": null,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "claimant_name",
+        "claimed_amount",
+        "incident_date"
+      ],
+      "got_missing": [
+        "claimant_name",
+        "claimed_amount",
+        "incident_date"
+      ],
+      "extraction_confidence": 0.3
+    },
+    {
+      "id": "ex-09",
+      "error": null,
+      "extracted": {
+        "claim_type": null,
+        "incident_date": null,
+        "claimed_amount": null,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claim_type",
+          "claimant_name",
+          "claimed_amount",
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "other",
+        "incident_date": null,
+        "claimed_amount": null,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "claimant_name",
+        "claimed_amount",
+        "incident_date"
+      ],
+      "got_missing": [
+        "claimant_name",
+        "claimed_amount",
+        "incident_date"
+      ],
+      "extraction_confidence": 0.1
+    },
+    {
+      "id": "ex-10",
+      "error": null,
+      "extracted": {
+        "claim_type": "other",
+        "incident_date": "2026-09-03",
+        "claimed_amount": null,
+        "claimant_name": "omar said",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimed_amount",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "other",
+        "incident_date": "2026-09-03",
+        "claimed_amount": null,
+        "claimant_name": "omar said",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimed_amount"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "claimed_amount"
+      ],
+      "got_missing": [
+        "claimed_amount"
+      ],
+      "extraction_confidence": 0.6
+    },
+    {
+      "id": "ex-11",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2025-11-11",
+        "claimed_amount": 3125.5,
+        "claimant_name": "rachel kim",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2025-11-11",
+        "claimed_amount": 3125.5,
+        "claimant_name": "rachel kim",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "ex-12",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": null,
+        "claimed_amount": 1200.0,
+        "claimant_name": "david okafor",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_theft",
+        "incident_date": null,
+        "claimed_amount": 1200.0,
+        "claimant_name": "david okafor",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "incident_date"
+      ],
+      "got_missing": [
+        "incident_date"
+      ],
+      "extraction_confidence": 0.6
+    },
+    {
+      "id": "ex-13",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-08-30",
+        "claimed_amount": 5400.0,
+        "claimant_name": "elena petrova",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2026-08-30",
+        "claimed_amount": 5400.0,
+        "claimant_name": "elena petrova",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "ex-14",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-10-01",
+        "claimed_amount": 2700.0,
+        "claimant_name": "mike torres",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "liability",
+        "incident_date": "2026-10-01",
+        "claimed_amount": 2700.0,
+        "claimant_name": "mike torres",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-15",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_fire",
+        "incident_date": null,
+        "claimed_amount": 11900.0,
+        "claimant_name": "yara nasser",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_fire",
+        "incident_date": "2025-12-05",
+        "claimed_amount": 11900.0,
+        "claimant_name": "yara nasser",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": false,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": false,
+      "expected_missing": [],
+      "got_missing": [
+        "incident_date"
+      ],
+      "extraction_confidence": 0.75
+    },
+    {
+      "id": "ex-16",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-03-03",
+        "claimed_amount": 640.0,
+        "claimant_name": "chris park",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-03-03",
+        "claimed_amount": 640.0,
+        "claimant_name": "chris park",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-17",
+      "error": null,
+      "extracted": {
+        "claim_type": "other",
+        "incident_date": "2026-07-04",
+        "claimed_amount": 950.0,
+        "claimant_name": "nadia ali",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-07-04",
+        "claimed_amount": 950.0,
+        "claimant_name": "nadia ali",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "ex-18",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-01-20",
+        "claimed_amount": 7300.0,
+        "claimant_name": "brian hughes",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-01-20",
+        "claimed_amount": 7300.0,
+        "claimant_name": "brian hughes",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "ex-19",
+      "error": null,
+      "extracted": {
+        "claim_type": null,
+        "incident_date": null,
+        "claimed_amount": null,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claim_type",
+          "claimant_name",
+          "claimed_amount",
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "other",
+        "incident_date": null,
+        "claimed_amount": null,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "claimant_name",
+        "claimed_amount",
+        "incident_date"
+      ],
+      "got_missing": [
+        "claimant_name",
+        "claimed_amount",
+        "incident_date"
+      ],
+      "extraction_confidence": 0.1
+    },
+    {
+      "id": "ex-20",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-06-25",
+        "claimed_amount": 8200.0,
+        "claimant_name": "sofia marino",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2026-06-25",
+        "claimed_amount": 8200.0,
+        "claimant_name": "sofia marino",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "hd-01",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-04-12",
+        "claimed_amount": 2150.0,
+        "claimant_name": "claire adams",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-04-12",
+        "claimed_amount": 2150.0,
+        "claimant_name": "claire adams",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-02",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-05-30",
+        "claimed_amount": 12500.0,
+        "claimant_name": "hana saleh",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-05-30",
+        "claimed_amount": 12500.0,
+        "claimant_name": "hana saleh",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-03",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-02-02",
+        "claimed_amount": 4500.0,
+        "claimant_name": "greg patel",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2026-02-02",
+        "claimed_amount": 4500.0,
+        "claimant_name": "greg patel",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-04",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-06-08",
+        "claimed_amount": 7200.0,
+        "claimant_name": "tina brooks",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-06-08",
+        "claimed_amount": 7200.0,
+        "claimant_name": "tina brooks",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-05",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-03-04",
+        "claimed_amount": 3400.0,
+        "claimant_name": "victor ng",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": null,
+        "claimed_amount": 3400.0,
+        "claimant_name": "victor ng",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": false,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": false
+      },
+      "missing_fields_correct": false,
+      "expected_missing": [
+        "incident_date"
+      ],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-06",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": null,
+        "claimed_amount": 1900.0,
+        "claimant_name": "lena fox",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": null,
+        "claimed_amount": 1900.0,
+        "claimant_name": "lena fox",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "incident_date"
+      ],
+      "got_missing": [
+        "incident_date"
+      ],
+      "extraction_confidence": 0.6
+    },
+    {
+      "id": "hd-07",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": null,
+        "claimed_amount": 6000.0,
+        "claimant_name": "sam ortiz",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "other",
+        "incident_date": null,
+        "claimed_amount": 6000.0,
+        "claimant_name": "sam ortiz",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "incident_date"
+      ],
+      "got_missing": [
+        "incident_date"
+      ],
+      "extraction_confidence": 0.6
+    },
+    {
+      "id": "hd-08",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-07-07",
+        "claimed_amount": null,
+        "claimant_name": "nora webb",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimed_amount",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2026-07-07",
+        "claimed_amount": null,
+        "claimant_name": "nora webb",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimed_amount"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "claimed_amount"
+      ],
+      "got_missing": [
+        "claimed_amount"
+      ],
+      "extraction_confidence": 0.75
+    },
+    {
+      "id": "hd-09",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-05-05",
+        "claimed_amount": 900.0,
+        "claimant_name": "jake miller",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-05-05",
+        "claimed_amount": 900.0,
+        "claimant_name": "jake miller",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": false
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-10",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-02-10",
+        "claimed_amount": 5000.0,
+        "claimant_name": "luis fernandez",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-02-10",
+        "claimed_amount": 5000.0,
+        "claimant_name": "luis fernandez",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-11",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-08-19",
+        "claimed_amount": 350.0,
+        "claimant_name": "ivy chen",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-08-19",
+        "claimed_amount": 350.0,
+        "claimant_name": "ivy chen",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": false
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-12",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-09-14",
+        "claimed_amount": 3800.0,
+        "claimant_name": "marcus lee",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2026-09-14",
+        "claimed_amount": 3800.0,
+        "claimant_name": "marcus lee",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-13",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-10-22",
+        "claimed_amount": 1100.0,
+        "claimant_name": "dana ruiz",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-10-22",
+        "claimed_amount": 1100.0,
+        "claimant_name": "dana ruiz",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-14",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-11-02",
+        "claimed_amount": 2950.0,
+        "claimant_name": "omar y. khalil",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-11-02",
+        "claimed_amount": 2950.0,
+        "claimant_name": "omar y. khalil",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hd-15",
+      "error": null,
+      "extracted": {
+        "claim_type": "liability",
+        "incident_date": "2026-04-18",
+        "claimed_amount": 1500.0,
+        "claimant_name": "paula stein",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "liability",
+        "incident_date": "2026-04-18",
+        "claimed_amount": 1500.0,
+        "claimant_name": "paula stein",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-01",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-03-09",
+        "claimed_amount": 5200.0,
+        "claimant_name": "maya hollis",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-03-09",
+        "claimed_amount": 5200.0,
+        "claimant_name": "maya hollis",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": false
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-02",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_theft",
+        "incident_date": "2026-07-04",
+        "claimed_amount": 21600.0,
+        "claimant_name": "daniel kerr",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_theft",
+        "incident_date": "2026-07-04",
+        "claimed_amount": 21600.0,
+        "claimant_name": "ruth kerr",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": false,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.9
+    },
+    {
+      "id": "hx-03",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2025-12-23",
+        "claimed_amount": 4300.0,
+        "claimant_name": "oliver grant",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": "2025-12-23",
+        "claimed_amount": 4300.0,
+        "claimant_name": "oliver grant",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-04",
+      "error": null,
+      "extracted": {
+        "claim_type": "liability",
+        "incident_date": "2026-02-28",
+        "claimed_amount": 14250.0,
+        "claimant_name": "priya nair",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "liability",
+        "incident_date": "2026-02-28",
+        "claimed_amount": 14250.0,
+        "claimant_name": "priya nair",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-05",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-01-19",
+        "claimed_amount": 1750.0,
+        "claimant_name": "jason wu",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-01-19",
+        "claimed_amount": 1750.0,
+        "claimant_name": "jason wu",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-06",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-09-14",
+        "claimed_amount": 6300.0,
+        "claimant_name": "fatima zahra",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-09-14",
+        "claimed_amount": 5500.0,
+        "claimant_name": "fatima zahra",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": false,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-07",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-06-01",
+        "claimed_amount": 4350.0,
+        "claimant_name": "siobhan o'malley-reyes",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-06-01",
+        "claimed_amount": 4350.0,
+        "claimant_name": "siobhan o'malley-reyes",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-08",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-05-13",
+        "claimed_amount": 2260.0,
+        "claimant_name": "elena marsh",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-05-13",
+        "claimed_amount": 2260.0,
+        "claimant_name": "elena marsh",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": false
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-09",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-02-11",
+        "claimed_amount": 1050.0,
+        "claimant_name": "lucas bright",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_theft",
+        "incident_date": "2026-02-11",
+        "claimed_amount": 1050.0,
+        "claimant_name": "lucas bright",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-10",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-01-30",
+        "claimed_amount": 6300.0,
+        "claimant_name": "amira haddad",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": "2026-01-30",
+        "claimed_amount": 6300.0,
+        "claimant_name": "amira haddad",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": false,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-11",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-03-22",
+        "claimed_amount": 3000.0,
+        "claimant_name": "pedro",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_comprehensive",
+        "incident_date": "2026-03-22",
+        "claimed_amount": 3000.0,
+        "claimant_name": null,
+        "other_parties_involved": false,
+        "missing_fields": [
+          "claimant_name"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": false,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": false,
+      "expected_missing": [
+        "claimant_name"
+      ],
+      "got_missing": [],
+      "extraction_confidence": 0.75
+    },
+    {
+      "id": "hx-12",
+      "error": null,
+      "extracted": {
+        "claim_type": "auto_collision",
+        "incident_date": null,
+        "claimed_amount": 3980.0,
+        "claimant_name": "kofi mensah",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "incident_date",
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "auto_collision",
+        "incident_date": null,
+        "claimed_amount": 3980.0,
+        "claimant_name": "kofi mensah",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [
+        "incident_date"
+      ],
+      "got_missing": [
+        "incident_date"
+      ],
+      "extraction_confidence": 0.6
+    },
+    {
+      "id": "hx-13",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_water",
+        "incident_date": "2026-03-01",
+        "claimed_amount": 7800.0,
+        "claimant_name": "ines duarte",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_water",
+        "incident_date": null,
+        "claimed_amount": 7800.0,
+        "claimant_name": "ines duarte",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "incident_date"
+        ]
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": false,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": false,
+      "expected_missing": [
+        "incident_date"
+      ],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-14",
+      "error": null,
+      "extracted": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-08-02",
+        "claimed_amount": 1300.0,
+        "claimant_name": "walter brandt",
+        "other_parties_involved": false,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "property_fire",
+        "incident_date": "2026-08-02",
+        "claimed_amount": 1300.0,
+        "claimant_name": "walter brandt",
+        "other_parties_involved": false,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    },
+    {
+      "id": "hx-15",
+      "error": null,
+      "extracted": {
+        "claim_type": "liability",
+        "incident_date": "2026-04-04",
+        "claimed_amount": 900.0,
+        "claimant_name": "beth collins",
+        "other_parties_involved": true,
+        "missing_fields": [
+          "policy_number"
+        ]
+      },
+      "expected": {
+        "claim_type": "liability",
+        "incident_date": "2026-04-04",
+        "claimed_amount": 900.0,
+        "claimant_name": "beth collins",
+        "other_parties_involved": true,
+        "missing_fields": []
+      },
+      "fields": {
+        "claim_type": true,
+        "incident_date": true,
+        "claimed_amount": true,
+        "claimant_name": true,
+        "other_parties_involved": true
+      },
+      "missing_fields_correct": true,
+      "expected_missing": [],
+      "got_missing": [],
+      "extraction_confidence": 0.85
+    }
+  ]
+}
