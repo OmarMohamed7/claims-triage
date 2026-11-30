@@ -8,6 +8,7 @@ from typing import Awaitable, Callable
 from uuid import uuid4
 
 import uvicorn
+from langgraph.types import Command
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi_swagger_ui_theme import setup_swagger_ui_theme
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -15,10 +16,12 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from src.config import config
-from src.graph import build_pipeline
+from src.graph import build_pipeline, custom_llm_for, thread_config
 from src.review_store import ReviewStore
 from src.schemas import (
+    ClaimAnswer,
     ClaimRequest,
+    CustomLLM,
     ClaimSubmission,
     DecisionStatus,
     EscalationPacket,
@@ -118,22 +121,36 @@ def submit_claim(request: Request, body: ClaimRequest):
         and body.model not in config.models.llm_choices
     ):
         raise HTTPException(status_code=400, detail=f"Model not allowed: {body.model}")
-    raw_text = body.raw_text
-    if body.clarification_answer:
-        raw_text += f"\n\nAdditional information from claimant: {body.clarification_answer}"
     submission = ClaimSubmission(
         submission_id=uuid4().hex,
-        raw_text=raw_text,
+        raw_text=body.raw_text,
         policy_number=body.policy_number,
     )
-    result = request.app.state.pipeline.invoke(
-        PipelineState(
-            submission=submission,
-            model=body.model,
-            custom_llm=body.custom_llm,
-            clarified=bool(body.clarification_answer),
-        )
+    return _run(
+        request,
+        PipelineState(submission=submission, model=body.model),
+        submission.submission_id,
+        body.custom_llm,
     )
+
+
+@app.post("/claims/{submission_id}/answer", response_model=PipelineState)
+@limiter.limit(config.api.rate_limit)
+def answer_claim(request: Request, submission_id: str, body: ClaimAnswer):
+    snapshot = request.app.state.pipeline.get_state(thread_config(submission_id))
+    if snapshot.next != ("await_answer",):
+        raise HTTPException(status_code=409, detail="No pending questions for this claim")
+    return _run(request, Command(resume=body.answer), submission_id, body.custom_llm)
+
+
+def _run(
+    request: Request,
+    payload: PipelineState | Command,
+    submission_id: str,
+    custom_llm: CustomLLM | None,
+) -> PipelineState:
+    with custom_llm_for(submission_id, custom_llm):
+        result = request.app.state.pipeline.invoke(payload, thread_config(submission_id))
     state = PipelineState(**result)
     if state.escalation_packet:
         request.app.state.reviews.add(state.escalation_packet)

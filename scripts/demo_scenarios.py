@@ -12,8 +12,8 @@ import logging
 import sys
 from dataclasses import dataclass
 
-from src.graph import build_pipeline
-from src.schemas import ClaimSubmission, DecisionStatus, PipelineState
+from src.graph import build_pipeline, thread_config
+from src.schemas import ClaimSubmission, PipelineState
 
 logging.basicConfig(
     level=logging.INFO,
@@ -203,7 +203,10 @@ def main() -> None:
     outcomes: list[tuple[str, str]] = []
 
     for scenario in SCENARIOS:
-        result = pipeline.invoke(PipelineState(submission=scenario.submission))
+        result = pipeline.invoke(
+            PipelineState(submission=scenario.submission),
+            thread_config(scenario.submission.submission_id),
+        )
         status = _log_result(scenario, result)
         outcomes.append((scenario.name, status))
         logger.info("")

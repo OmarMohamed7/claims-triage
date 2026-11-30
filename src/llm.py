@@ -2,7 +2,7 @@
 LLM provider interface.
 
 Agents call get_llm().generate(prompt) and never import a provider SDK
-directly. Swapping providers (Ollama, Gemini, Vertex, Groq) is a
+directly. Swapping providers (Gemini, Groq, DeepSeek) is a
 one-line change in .env (LLM_PROVIDER / LLM_MODEL), not a code change
 across every agent.
 
@@ -43,22 +43,6 @@ class LLMProvider(ABC):
         """Return the model's raw text completion for prompt."""
 
 
-class OllamaProvider(LLMProvider):
-    def __init__(self, model: str, base_url: str):
-        import ollama
-
-        self._client = ollama.Client(host=base_url)
-        self._model = model
-
-    def generate(self, prompt: str, *, temperature: float = 0.0) -> str:
-        response = self._client.generate(
-            model=self._model,
-            prompt=prompt,
-            options={"temperature": temperature},
-        )
-        return response["response"]
-
-
 def _gemini_text(response: httpx.Response) -> str:
     parts = response.json()["candidates"][0]["content"]["parts"]
     return "".join(part.get("text", "") for part in parts if not part.get("thought"))
@@ -84,42 +68,6 @@ class GeminiProvider(LLMProvider):
         response = _post_with_retry(
             self._url,
             {"x-goog-api-key": self._api_key},
-            _gemini_payload(prompt, temperature),
-        )
-        return _gemini_text(response)
-
-
-class VertexGeminiProvider(LLMProvider):
-    def __init__(self, model: str, project: str, location: str):
-        import google.auth
-
-        self._credentials, default_project = google.auth.default(
-            scopes=["https://www.googleapis.com/auth/cloud-platform"]
-        )
-        project = project or default_project
-        if not project:
-            raise ValueError("GCP_PROJECT is not set and no default project was found")
-        host = (
-            "aiplatform.googleapis.com"
-            if location == "global"
-            else f"{location}-aiplatform.googleapis.com"
-        )
-        self._url = (
-            f"https://{host}/v1/projects/{project}/locations/{location}"
-            f"/publishers/google/models/{model}:generateContent"
-        )
-
-    def _token(self) -> str:
-        from google.auth.transport.requests import Request
-
-        if not self._credentials.valid:
-            self._credentials.refresh(Request())
-        return self._credentials.token
-
-    def generate(self, prompt: str, *, temperature: float = 0.0) -> str:
-        response = _post_with_retry(
-            self._url,
-            {"Authorization": f"Bearer {self._token()}"},
             _gemini_payload(prompt, temperature),
         )
         return _gemini_text(response)
@@ -159,16 +107,8 @@ class DeepSeekProvider(OpenAICompatProvider):
 
 
 _PROVIDER_FACTORIES = {
-    "ollama": lambda model: OllamaProvider(
-        model=model, base_url=config.models.ollama_base_url
-    ),
     "gemini": lambda model: GeminiProvider(
         model=model, api_key=config.models.gemini_api_key
-    ),
-    "vertex": lambda model: VertexGeminiProvider(
-        model=model,
-        project=config.models.gcp_project,
-        location=config.models.gcp_location,
     ),
     "groq": lambda model: GroqProvider(
         model=model, api_key=config.models.groq_api_key

@@ -14,7 +14,6 @@
 
 import json
 
-import pytest
 
 from src.agents.adjudication import adjudicate, adjudicate_with_llm, apply_rule
 from src.config import config

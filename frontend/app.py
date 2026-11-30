@@ -154,8 +154,6 @@ if submitted:
         st.error(f"Request failed: {e}")
         st.stop()
     st.session_state["result"] = response.json()
-    st.session_state["last_text"] = raw_text
-    st.session_state["last_policy"] = policy_number or None
 
 result = st.session_state.get("result")
 if result:
@@ -183,14 +181,8 @@ if result:
                 try:
                     with st.spinner("Running pipeline..."):
                         response = httpx.post(
-                            f"{api_url}/claims",
-                            json={
-                                "raw_text": st.session_state["last_text"],
-                                "policy_number": st.session_state.get("last_policy"),
-                                "model": model,
-                                "custom_llm": custom_llm,
-                                "clarification_answer": answer,
-                            },
+                            f"{api_url}/claims/{result['submission']['submission_id']}/answer",
+                            json={"answer": answer, "custom_llm": custom_llm},
                             timeout=300,
                         )
                         response.raise_for_status()

@@ -28,7 +28,6 @@ RESULTS_PATH = Path("data/eval/ragas_last_run.json")
 OPENAI_COMPATIBLE = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", lambda: config.models.gemini_api_key),
     "groq": ("https://api.groq.com/openai/v1", lambda: config.models.groq_api_key),
-    "ollama": (f"{config.models.ollama_base_url}/v1", lambda: "ollama"),
 }
 
 METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")

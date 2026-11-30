@@ -3,12 +3,14 @@ from fastapi.testclient import TestClient
 
 import main
 from src import graph
-from src.schemas import DecisionStatus, EscalationReason
+from src.schemas import DecisionStatus, EscalationReason, ExtractedClaim
 from tests.test_graph import _claim, _decision, _fraud, _policy
 
 
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
+    monkeypatch.setattr(main.config.paths, "reviews_db", str(tmp_path / "reviews.db"))
+    monkeypatch.setattr(main.config.paths, "reviews_database_url", "")
     monkeypatch.setattr(graph, "extract_claim", lambda s: _claim())
     monkeypatch.setattr(graph, "score_fraud_risk", lambda c: _fraud())
     monkeypatch.setattr(graph, "retrieve_policy", lambda c: _policy())
@@ -142,3 +144,49 @@ def test_history_lists_decided_reviews(review_client):
     assert history[0]["outcome"]["final_status"] == "denied"
     assert history[0]["outcome"]["reviewer_notes"] == "no"
     assert history[0]["packet"]["submission_id"] == submission_id
+
+
+def _ask_then_complete(monkeypatch):
+    def extract(submission):
+        if "Additional information" in submission.raw_text:
+            return _claim()
+        return ExtractedClaim(
+            submission_id="s1", extraction_confidence=0.3, missing_fields=["incident_date"]
+        )
+
+    monkeypatch.setattr(graph, "extract_claim", extract)
+
+
+def test_missing_fields_return_questions_then_answer_completes(client, monkeypatch):
+    _ask_then_complete(monkeypatch)
+    first = client.post("/claims", json={"raw_text": "x"}).json()
+    assert first["decision"] is None
+    assert len(first["clarification_questions"]) == 1
+    submission_id = first["submission"]["submission_id"]
+
+    done = client.post(f"/claims/{submission_id}/answer", json={"answer": "2026-02-10"})
+    assert done.status_code == 200
+    body = done.json()
+    assert body["submission"]["submission_id"] == submission_id
+    assert body["decision"]["status"] == "approved"
+    assert body["clarification_questions"] == []
+
+    again = client.post(f"/claims/{submission_id}/answer", json={"answer": "again"})
+    assert again.status_code == 409
+
+
+def test_answer_for_unknown_claim_is_rejected(client):
+    assert client.post("/claims/nope/answer", json={"answer": "x"}).status_code == 409
+
+
+def test_custom_key_is_never_checkpointed(client, monkeypatch):
+    _ask_then_complete(monkeypatch)
+    custom = {"provider": "groq", "model": "llama-x", "api_key": "sk-secret-777"}
+    first = client.post("/claims", json={"raw_text": "x", "custom_llm": custom}).json()
+    submission_id = first["submission"]["submission_id"]
+    client.post(
+        f"/claims/{submission_id}/answer", json={"answer": "2026-02-10", "custom_llm": custom}
+    )
+    storage = main.app.state.pipeline.checkpointer.storage
+    stored = repr(storage) + repr(main.app.state.pipeline.checkpointer.blobs)
+    assert "sk-secret-777" not in stored

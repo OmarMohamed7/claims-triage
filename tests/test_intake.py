@@ -2,7 +2,6 @@
 #
 from datetime import datetime, timezone
 
-from src.agents.intake import extract_claim
 from src.schemas import ClaimSubmission
 
 mock_claim_submissions = [

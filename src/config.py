@@ -37,6 +37,8 @@ class Thresholds:
     # Below this, Policy Retrieval is considered inconclusive.
     min_retrieval_confidence: float = 0.65
     
+    max_clarification_rounds: int = 2
+
     # Top-k results to retrieve from Qdrant and BM25 for policy retrieval
     top_k_policy_retrieval: int = 5
 
@@ -45,13 +47,10 @@ class Thresholds:
 class ModelConfig:
     llm_provider: str = os.getenv("LLM_PROVIDER", "groq")
     llm_model: str = os.getenv("LLM_MODEL", "qwen/qwen3.8-27b")
-    ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
     deepseek_api_key: str = os.getenv("DEEPSEEK_API_KEY", "")
     deepseek_base_url: str = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
-    gcp_project: str = os.getenv("GCP_PROJECT", "")
-    gcp_location: str = os.getenv("GCP_LOCATION", "global")
     fraud_model_path: str = os.getenv(
         "FRAUD_MODEL_PATH", "models/fraud_classifier.joblib"
     )

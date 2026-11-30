@@ -88,7 +88,11 @@ class ClaimRequest(BaseModel):
     policy_number: Optional[str] = None
     model: Optional[str] = None
     custom_llm: Optional[CustomLLM] = None
-    clarification_answer: Optional[str] = None
+
+
+class ClaimAnswer(BaseModel):
+    answer: str = Field(..., min_length=1, max_length=4000)
+    custom_llm: Optional[CustomLLM] = None
 
 
 # ---------------------------------------------------------------------------
@@ -264,14 +268,13 @@ class PipelineState(BaseModel):
 
     submission: ClaimSubmission
     model: Optional[str] = None
-    custom_llm: Optional[CustomLLM] = Field(default=None, exclude=True, repr=False)
     extracted_claim: Optional[ExtractedClaim] = None
     policy_result: Optional[PolicyRetrievalResult] = None
     fraud_result: Optional[FraudRiskResult] = None
     decision: Optional[AdjudicationDecision] = None
     escalation_packet: Optional[EscalationPacket] = None
     human_outcome: Optional[HumanReviewOutcome] = None
-    clarified: bool = False
+    clarification_rounds: int = 0
     clarification_questions: list[str] = Field(default_factory=list)
     errors: Annotated[list[str], operator.add] = Field(default_factory=list)
     logs: Annotated[list[str], operator.add] = Field(default_factory=list)

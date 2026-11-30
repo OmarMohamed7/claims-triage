@@ -11,13 +11,10 @@ Always keep changes as simple as possible and straight to the point. Do not add 
 ```bash
 uv sync
 cp .env.example .env
-ollama pull llama3.2:3b   # LLM_MODEL default
-ollama pull all-minilm    # EMBEDDING_MODEL default
 ```
 
-The LLM provider is local Ollama (`src/llm.py`), not a hosted API — no API key
-needed. `ollama serve` must be running for anything that touches the Intake or
-Adjudication agents (LLM calls) or Policy Retrieval (embeddings).
+The LLM provider is Groq by default (`src/llm.py`; Gemini and DeepSeek also work),
+so set the matching API key in `.env`. Embeddings run locally with fastembed.
 
 Two local artifacts must be built before the pipeline can run end to end:
 
@@ -60,7 +57,9 @@ intentional.
 
 **Pipeline shape.** `src/graph.py` wires five agent functions into a fixed
 LangGraph `StateGraph` over `PipelineState` (`src/schemas.py`):
-`intake → fraud_risk → policy_retrieval → adjudication → (human_escalation) → END`.
+`intake → fraud_risk ∥ policy_retrieval → join → adjudication → (human_escalation) → END`.
+If intake leaves name, date or amount missing, `request_info → await_answer` pauses the
+run (LangGraph `interrupt`, in-memory checkpointer) and the answer loops back to `intake`.
 Agents are plain functions (`extract_claim`, `score_fraud_risk`,
 `retrieve_policy`, `adjudicate`, `build_escalation_packet`), not LangGraph
 tool-calling agents — there's no dynamic tool selection anywhere in this

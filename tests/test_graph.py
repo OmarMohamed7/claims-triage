@@ -1,4 +1,5 @@
 import pytest
+from langgraph.types import Command
 
 from src import graph
 from src.schemas import (
@@ -41,7 +42,9 @@ def _decision(status: DecisionStatus, reasons: list[EscalationReason]):
 
 def _run() -> dict:
     submission = ClaimSubmission(submission_id="s1", raw_text="x")
-    return graph.build_pipeline().invoke(PipelineState(submission=submission))
+    return graph.build_pipeline().invoke(
+        PipelineState(submission=submission), graph.thread_config("s1")
+    )
 
 
 @pytest.fixture
@@ -171,35 +174,55 @@ def test_logs_record_failure_with_message(patched):
     assert any(line.startswith("early_escalation: ok") for line in logs)
 
 
-def test_missing_required_fields_asks_claimant_instead_of_escalating(patched):
-    patched.setattr(
-        graph,
-        "extract_claim",
-        lambda s: ExtractedClaim(
-            submission_id="s1",
-            extraction_confidence=0.3,
-            missing_fields=["incident_date", "claimed_amount"],
-        ),
+def _missing(fields: list[str]):
+    return lambda s: ExtractedClaim(
+        submission_id="s1", extraction_confidence=0.3, missing_fields=fields
     )
+
+
+def test_missing_required_fields_pauses_with_questions(patched):
+    patched.setattr(graph, "extract_claim", _missing(["incident_date", "claimed_amount"]))
     result = _run()
     assert len(result["clarification_questions"]) == 2
+    assert result["__interrupt__"]
     assert result.get("decision") is None
-    assert result.get("escalation_packet") is None
 
 
-def test_still_missing_after_clarification_escalates(patched):
-    patched.setattr(
-        graph,
-        "extract_claim",
-        lambda s: ExtractedClaim(
+def test_answer_loops_back_to_intake_and_completes(patched):
+    calls = []
+
+    def extract(s):
+        calls.append(s.raw_text)
+        if "Additional information" in s.raw_text:
+            return _claim()
+        return ExtractedClaim(
             submission_id="s1", extraction_confidence=0.3, missing_fields=["incident_date"]
-        ),
-    )
+        )
+
+    patched.setattr(graph, "extract_claim", extract)
+    pipeline = graph.build_pipeline()
+    cfg = graph.thread_config("s1")
     submission = ClaimSubmission(submission_id="s1", raw_text="x")
-    result = graph.build_pipeline().invoke(
-        PipelineState(submission=submission, clarified=True)
-    )
+    pipeline.invoke(PipelineState(submission=submission), cfg)
+    result = pipeline.invoke(Command(resume="it was 2026-02-10"), cfg)
+    assert len(calls) == 2
+    assert "it was 2026-02-10" in calls[1]
+    assert result["submission"].submission_id == "s1"
+    assert result["clarification_rounds"] == 1
     assert result["clarification_questions"] == []
+    assert result["decision"].status == DecisionStatus.APPROVED
+
+
+def test_still_missing_after_max_rounds_escalates(patched):
+    patched.setattr(graph, "extract_claim", _missing(["incident_date"]))
+    pipeline = graph.build_pipeline()
+    cfg = graph.thread_config("s1")
+    submission = ClaimSubmission(submission_id="s1", raw_text="x")
+    result = pipeline.invoke(PipelineState(submission=submission), cfg)
+    for _ in range(graph.config.thresholds.max_clarification_rounds):
+        assert result.get("__interrupt__")
+        result = pipeline.invoke(Command(resume="unknown"), cfg)
+    assert not result.get("__interrupt__")
     assert result["decision"].escalation_reasons == [
         EscalationReason.LOW_CONFIDENCE_EXTRACTION
     ]

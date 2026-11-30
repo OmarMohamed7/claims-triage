@@ -1,6 +1,6 @@
 """Sanity checks for the shared pipeline schemas. Run with: pytest tests/"""
 
-from datetime import date, datetime
+from datetime import date
 
 import pytest
 from pydantic import ValidationError
@@ -8,8 +8,6 @@ from pydantic import ValidationError
 from src.schemas import (
     ClaimSubmission,
     ClaimType,
-    DecisionStatus,
-    EscalationReason,
     ExtractedClaim,
     FraudRiskResult,
     PipelineState,

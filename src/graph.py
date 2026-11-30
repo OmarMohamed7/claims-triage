@@ -1,10 +1,13 @@
 import logging
 import time
+from contextlib import contextmanager
 from functools import wraps
 from typing import Callable, TypeVar
 
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import interrupt
 
 from src.agents.adjudication import adjudicate
 from src.agents.fraud_risk import score_fraud_risk
@@ -15,6 +18,7 @@ from src.config import config
 from src.llm import use_llm
 from src.schemas import (
     AdjudicationDecision,
+    CustomLLM,
     DecisionStatus,
     EscalationReason,
     PipelineState,
@@ -22,6 +26,23 @@ from src.schemas import (
 
 T = TypeVar("T")
 logger = logging.getLogger(__name__)
+
+
+_custom_llms: dict[str, CustomLLM] = {}
+
+
+@contextmanager
+def custom_llm_for(submission_id: str, custom: CustomLLM | None):
+    if custom is not None:
+        _custom_llms[submission_id] = custom
+    try:
+        yield
+    finally:
+        _custom_llms.pop(submission_id, None)
+
+
+def thread_config(submission_id: str) -> dict:
+    return {"configurable": {"thread_id": submission_id}}
 
 
 def _ms(start: float) -> int:
@@ -56,7 +77,12 @@ def _node(name: str):
         def run(state: PipelineState) -> dict:
             start = time.perf_counter()
             try:
-                with use_llm(state.model, state.custom_llm):
+                # use_llm is a context manager in src/llm.py. It picks which LLM the agents use for one pipeline run,
+                # without changing global settings.
+                with use_llm(
+                    state.model,
+                    _custom_llms.get(state.submission.submission_id),
+                ):
                     result = fn(state)
                 return {**result, "logs": [f"{name}: ok ({_ms(start)} ms)"]}
             except Exception as e:
@@ -114,6 +140,22 @@ def _run_request_info(state: PipelineState) -> dict:
     }
 
 
+def _run_await_answer(state: PipelineState) -> dict:
+    answer = interrupt(state.clarification_questions)
+    submission = state.submission.model_copy(
+        update={
+            "raw_text": f"{state.submission.raw_text}\n\n"
+            f"Additional information from claimant: {answer}"
+        }
+    )
+    return {
+        "submission": submission,
+        "clarification_rounds": state.clarification_rounds + 1,
+        "clarification_questions": [],
+        "logs": ["await_answer: resumed"],
+    }
+
+
 @_node("early_escalation")
 def _run_early_escalation(state: PipelineState) -> dict:
     if state.errors:
@@ -164,7 +206,11 @@ def _run_human_escalation(state: PipelineState) -> dict:
 
 def _after_intake(state: PipelineState) -> str | list[str]:
     claim = state.extracted_claim
-    if not state.errors and not state.clarified and _missing_required(state):
+    if (
+        not state.errors
+        and state.clarification_rounds < config.thresholds.max_clarification_rounds
+        and _missing_required(state)
+    ):
         return "request_info"
     if (
         state.errors
@@ -201,6 +247,7 @@ def build_pipeline() -> (
     graph.add_node("join", _run_join)
     graph.add_node("adjudication", _run_adjudication)
     graph.add_node("request_info", _run_request_info)
+    graph.add_node("await_answer", _run_await_answer)
     graph.add_node("early_escalation", _run_early_escalation)
     graph.add_node("human_escalation", _run_human_escalation)
 
@@ -219,8 +266,9 @@ def build_pipeline() -> (
         _after_adjudication,
         ["early_escalation", "human_escalation", END],
     )
-    graph.add_edge("request_info", END)
+    graph.add_edge("request_info", "await_answer")
+    graph.add_edge("await_answer", "intake")
     graph.add_edge("early_escalation", END)
     graph.add_edge("human_escalation", END)
 
-    return graph.compile()
+    return graph.compile(checkpointer=InMemorySaver())
