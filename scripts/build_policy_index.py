@@ -10,11 +10,9 @@ from __future__ import annotations
 
 import json
 import pickle
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
-from pypdf import PdfReader
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 from rank_bm25 import BM25Okapi
@@ -26,63 +24,17 @@ from src.text_utils import GENERIC_STOPWORDS, derive_domain_stopwords, save_doma
 
 POLICIES_PATH = "data/policy_docs/"
 
-SUPPORTED_EXTENSIONS = {".md", ".pdf"}
-
-
 @dataclass
 class Document:
     text: str
     source_ref: str
-    source_type: str = "file"
-    metadata: dict = field(default_factory=dict) # type: ignore
 
 
-class Loader(ABC):
-    @abstractmethod
-    def load(self) -> list[Document]:
-        """Load Docs from passed Path"""
-
-
-class FileLoader(Loader):
-    def __init__(self, path: Path):
-        self.path = path
-
-    def load(self) -> list[Document]:
-        docs: list[Document] = []
-        actual_path = Path(self.path)
-
-        if actual_path.is_dir() and actual_path.exists():
-            for file in actual_path.iterdir():
-                if file.is_file() and file.suffix.lower() in SUPPORTED_EXTENSIONS:
-                    if file.suffix.lower() == ".md":
-                        doc = self._load_md_file(file)
-                        docs.append(doc)
-
-                    elif file.suffix.lower() == ".pdf":
-                        doc = self._load_pdf_file(file)
-                        docs.append(doc)
-
-        return docs
-
-    def _load_md_file(self, file: Path) -> Document:
-        content = file.read_text(encoding="utf-8")
-
-        return Document(text=content, source_ref=file.name, metadata=file.stat()) # pyright: ignore[reportArgumentType]
-
-    def _load_pdf_file(self, file: Path) -> Document:
-        reader = PdfReader(file)
-
-        text = ""
-        for page in reader.pages:
-            text += page.extract_text()
-
-        doc = Document(
-            text=text,
-            metadata=reader.metadata, # pyright: ignore[reportArgumentType]
-            source_ref=file.name,
-        )
-
-        return doc
+def load_documents(path: Path) -> list[Document]:
+    return [
+        Document(text=file.read_text(encoding="utf-8"), source_ref=file.name)
+        for file in sorted(path.glob("*.md"))
+    ]
 
 
 def chunk_document(document: Document) -> list[PolicyChunk]:
@@ -96,7 +48,7 @@ def chunk_document(document: Document) -> list[PolicyChunk]:
 
 
 def load_and_chunk_docs() -> list[PolicyChunk]:
-    docs = FileLoader(path=Path(POLICIES_PATH)).load()
+    docs = load_documents(Path(POLICIES_PATH))
     print(f"Found : {len(docs)} docs")
 
     chunks: list[PolicyChunk] = []

@@ -28,7 +28,6 @@ dependencies = [
     # LLM providers
     # For Visualizing graphs
     "grandalf>=0.8",
-    "pypdf>=6.14.2",
     "fastapi-swagger-ui-theme>=0.1.0",
     "psycopg[binary]>=3.3.9",
 ]
