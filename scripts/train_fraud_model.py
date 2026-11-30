@@ -5,7 +5,7 @@ import joblib
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.metrics import average_precision_score, roc_auc_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 from xgboost import XGBClassifier
@@ -35,19 +35,24 @@ def main():
             ),
             (
                 "classifier",
-                XGBClassifier(
-                    n_estimators=463,
-                    max_depth=3,
-                    learning_rate=0.063,
-                    subsample=0.806,
-                    colsample_bytree=0.716,
-                    min_child_weight=3,
-                    random_state=42,
-                ),
+                XGBClassifier(subsample=0.8, colsample_bytree=0.8, random_state=42),
             ),
         ]
     )
-    model.fit(X_train, y_train)
+    search = GridSearchCV(
+        model,
+        param_grid={
+            "classifier__n_estimators": [200, 400],
+            "classifier__max_depth": [3, 4],
+            "classifier__learning_rate": [0.03, 0.06],
+            "classifier__min_child_weight": [1, 3],
+        },
+        scoring="average_precision",
+        cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42),
+        n_jobs=-1,
+    )
+    search.fit(X_train, y_train)
+    model = search.best_estimator_
 
     scores = model.predict_proba(X_test)[:, 1]
     thresholds = config.thresholds
@@ -65,6 +70,8 @@ def main():
 
     metrics = {
         "model_version": MODEL_VERSION,
+        "best_params": search.best_params_,
+        "cv_pr_auc": search.best_score_,
         "roc_auc": roc_auc_score(y_test, scores),
         "pr_auc": average_precision_score(y_test, scores),
         "tiers": tier_table.reset_index().to_dict("records"),
