@@ -99,7 +99,7 @@ def retrieve_policy(claim: ExtractedClaim) -> PolicyRetrievalResult:
     # Remove weak res
     relevant_res = apply_removal(fused_res)
 
-    retrieval_confidence = relevant_res[0].relevance_score if relevant_res else 0.0
+    retrieval_confidence = dense_res[0].relevance_score if relevant_res and dense_res else 0.0
 
     if not relevant_res or retrieval_confidence < config.thresholds.min_retrieval_confidence:
         # Not enough signal -- inconclusive rather than a guess.
@@ -219,90 +219,31 @@ def search_bm25(
     return clauses
 
 
+RRF_K = 60
+
+
 def fuse_result(
     dense_res: list[PolicyClause], sparse_res: list[PolicyClause]
 ) -> list[PolicyClause]:
-    '''
-    This is the important architectural idea.
+    """Reciprocal Rank Fusion of dense and BM25 results.
 
-    Dense:
+    Ranks are fused, not raw scores, since cosine and max-normalised BM25
+    scores aren't comparable. Scores are scaled so a clause ranked first by
+    both retrievers gets 1.0.
+    """
+    merged: dict[tuple[str, str, str], tuple[PolicyClause, float]] = {}
 
-    semantic similarity
+    for res in (dense_res, sparse_res):
+        for rank, clause in enumerate(res, start=1):
+            key = (clause.document_id, clause.section, clause.text_excerpt)
+            first, total = merged.get(key, (clause, 0.0))
+            merged[key] = (first, total + 1 / (RRF_K + rank))
 
-    BM25:
-
-    lexical / keyword similarity
-
-    Neither one is perfect.
-
-    For example:
-
-    Dense result
-    Claim:
-    Car was stolen.
-
-
-    Policy:
-    Loss caused by unlawful taking of an insured vehicle...
-
-    Dense probably likes this.
-
-    BM25 result
-    Claim:
-    Car was stolen.
-
-
-    Policy:
-    Theft coverage applies to automobiles...
-
-    BM25 probably likes this.
-
-    Combining both gives you a stronger retrieval system.
-
-    This is called hybrid retrieval.
-    '''
-    
-    DENSE_WEIGHT = 0.65
-    SPARSE_WEIGHT = 0.35
-
-    # keyed on full clause identity -- section alone isn't unique since a
-    # section can be split into several chunks.
-    clauses_by_key: dict[tuple[str, str, str], PolicyClause] = {}
-    dense_scores: dict[tuple[str, str, str], float] = {}
-    sparse_scores: dict[tuple[str, str, str], float] = {}
-
-    for clause in dense_res:
-        key = (clause.document_id, clause.section, clause.text_excerpt)
-        clauses_by_key[key] = clause
-        dense_scores[key] = clause.relevance_score
-
-    for clause in sparse_res:
-        key = (clause.document_id, clause.section, clause.text_excerpt)
-        clauses_by_key.setdefault(key, clause)
-        sparse_scores[key] = clause.relevance_score
-
-    fused: list[PolicyClause] = []
-    for key, clause in clauses_by_key.items():
-        dense_score = dense_scores.get(key)
-        sparse_score = sparse_scores.get(key)
-
-        if dense_score is not None and sparse_score is not None:
-            score = DENSE_WEIGHT * dense_score + SPARSE_WEIGHT * sparse_score
-        elif dense_score is not None:
-            score = DENSE_WEIGHT * dense_score  # uncorroborated -- floor it, don't trust in full
-        else:
-            assert sparse_score is not None  # dense_score is None, so this came from sparse_res
-            score = SPARSE_WEIGHT * sparse_score
-
-        fused.append(
-            PolicyClause(
-                text_excerpt=clause.text_excerpt,
-                document_id=clause.document_id,
-                section=clause.section,
-                relevance_score=score,
-            )
-        )
-
+    max_score = 2 / (RRF_K + 1)
+    fused = [
+        clause.model_copy(update={"relevance_score": score / max_score})
+        for clause, score in merged.values()
+    ]
     fused.sort(key=lambda c: c.relevance_score, reverse=True)
     return fused
 

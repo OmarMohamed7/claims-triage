@@ -35,7 +35,7 @@ class Thresholds:
     min_extraction_confidence: float = 0.70
 
     # Below this, Policy Retrieval is considered inconclusive.
-    min_retrieval_confidence: float = 0.65
+    min_retrieval_confidence: float = 0.45
     
     max_clarification_rounds: int = 2
 
