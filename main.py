@@ -15,6 +15,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from src.artifacts import load_claims, load_model
 from src.config import config
 from src.graph import build_pipeline, custom_llm_for, thread_config
 from src.review_store import ReviewStore
@@ -56,6 +57,8 @@ def check_artifacts() -> None:
 @asynccontextmanager
 async def app_lifespan(app: FastAPI):
     check_artifacts()
+    load_model()
+    load_claims()
     app.state.pipeline = build_pipeline()
     app.state.reviews = ReviewStore(config.paths.reviews_db, config.paths.reviews_database_url)
     print(f"Hello from Claims Triage \nApp Version: {config.VERSION}\n")

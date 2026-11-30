@@ -180,7 +180,7 @@ class FeatureContribution(BaseModel):
     """One feature's contribution to the risk score, e.g. from SHAP."""
 
     feature_name: str
-    value: float
+    value: float | str
     contribution: float = Field(
         ..., description="Signed contribution to the risk score (SHAP value)"
     )

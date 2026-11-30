@@ -49,7 +49,7 @@ def make_policy_result(**overrides) -> PolicyRetrievalResult:
 def make_fraud_result(**overrides) -> FraudRiskResult:
     defaults = dict(
         submission_id="CLM-TEST-0001",
-        risk_score=0.05,
+        risk_score=0.01,
         risk_tier="low",
         model_version="test-1",
     )

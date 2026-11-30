@@ -20,11 +20,11 @@ class Thresholds:
 
     # Fraud risk score (0-1) above this triggers automatic escalation,
     # regardless of what the LLM reasoning layer thinks.
-    fraud_auto_escalate: float = 0.80
+    fraud_auto_escalate: float = 0.20
 
     # Below this fraud score, and with clear policy coverage, auto-approve
     # is allowed without LLM deliberation.
-    fraud_auto_approve_ceiling: float = 0.30
+    fraud_auto_approve_ceiling: float = 0.05
 
     # Claim amounts above this always route through the LLM reasoning step
     # (and likely escalation) rather than the fast-path rules.
