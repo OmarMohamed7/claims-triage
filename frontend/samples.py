@@ -155,6 +155,42 @@ SAMPLES = [
         "text": "something happened to my car i think, need money for it",
     },
     {
+        "name": "Needs info: nothing identified",
+        "policy": LOW,
+        "expect": "Asks for name, incident date and amount.",
+        "text": "My car was damaged yesterday. I found it like this in the morning. I don't know who did it. Please process my claim.",
+    },
+    {
+        "name": "Needs info: no details at all",
+        "policy": LOW,
+        "expect": "Asks for name, incident date and amount.",
+        "text": "I had an accident last week. Please help. The cost will be high.",
+    },
+    {
+        "name": "Needs info: break-in without details",
+        "policy": LOW,
+        "expect": "Asks for name, incident date and amount.",
+        "text": "Someone broke into my house and took my laptop and TV. Please process my claim.",
+    },
+    {
+        "name": "Needs info: no repair quote",
+        "policy": LOW,
+        "expect": "Asks only for the claimed amount.",
+        "text": "I'm Jim Hale. My car was hit in a parking lot on 2026-02-10 but I haven't got a repair quote yet.",
+    },
+    {
+        "name": "Needs info: flood, no date or name",
+        "policy": LOW,
+        "expect": "Asks for name, incident date and amount.",
+        "text": "My kitchen flooded last month after a pipe burst. Please process it.",
+    },
+    {
+        "name": "Needs info: date and cost unknown",
+        "policy": LOW,
+        "expect": "Asks for incident date and amount.",
+        "text": "Hi, this is Maya Ortiz. Someone stole my bike from the garage. I can't remember the day and I don't know what it cost.",
+    },
+    {
         "name": "Complex: several coverages at once",
         "policy": LOW,
         "expect": "Mixed coverages, so expect escalation.",
