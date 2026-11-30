@@ -154,6 +154,8 @@ if submitted:
         st.error(f"Request failed: {e}")
         st.stop()
     st.session_state["result"] = response.json()
+    st.session_state["last_text"] = raw_text
+    st.session_state["last_policy"] = policy_number or None
 
 result = st.session_state.get("result")
 if result:
@@ -169,6 +171,34 @@ if result:
         if decision.get("approved_amount") is not None:
             st.metric("Approved amount", f"${decision['approved_amount']:,.2f}")
         st.write(decision["reasoning"])
+
+    questions = result.get("clarification_questions")
+    if questions:
+        st.warning("More information is needed before this claim can be processed:")
+        with st.form("clarify"):
+            for q in questions:
+                st.write(f"- {q}")
+            answer = st.text_area("Your answers")
+            if st.form_submit_button("Resubmit with answers") and answer.strip():
+                try:
+                    with st.spinner("Running pipeline..."):
+                        response = httpx.post(
+                            f"{api_url}/claims",
+                            json={
+                                "raw_text": st.session_state["last_text"],
+                                "policy_number": st.session_state.get("last_policy"),
+                                "model": model,
+                                "custom_llm": custom_llm,
+                                "clarification_answer": answer,
+                            },
+                            timeout=300,
+                        )
+                        response.raise_for_status()
+                except Exception as e:
+                    st.error(f"Request failed: {e}")
+                    st.stop()
+                st.session_state["result"] = response.json()
+                st.rerun()
 
     if packet:
         st.warning(

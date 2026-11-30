@@ -28,6 +28,20 @@ def _ms(start: float) -> int:
     return round((time.perf_counter() - start) * 1000)
 
 
+REQUIRED_QUESTIONS = {
+    "claimant_name": "What is your full name?",
+    "incident_date": "On what exact date did the incident happen (YYYY-MM-DD)?",
+    "claimed_amount": "What dollar amount are you claiming?",
+}
+
+
+def _missing_required(state: PipelineState) -> list[str]:
+    claim = state.extracted_claim
+    if claim is None:
+        return []
+    return [f for f in REQUIRED_QUESTIONS if f in claim.missing_fields]
+
+
 def _need(value: T | None, name: str) -> T:
     if value is None:
         raise ValueError(f"missing {name}")
@@ -91,6 +105,15 @@ def _run_adjudication(state: PipelineState) -> dict:
     }
 
 
+@_node("request_info")
+def _run_request_info(state: PipelineState) -> dict:
+    return {
+        "clarification_questions": [
+            REQUIRED_QUESTIONS[f] for f in _missing_required(state)
+        ]
+    }
+
+
 @_node("early_escalation")
 def _run_early_escalation(state: PipelineState) -> dict:
     if state.errors:
@@ -141,6 +164,8 @@ def _run_human_escalation(state: PipelineState) -> dict:
 
 def _after_intake(state: PipelineState) -> str | list[str]:
     claim = state.extracted_claim
+    if not state.errors and not state.clarified and _missing_required(state):
+        return "request_info"
     if (
         state.errors
         or claim is None
@@ -175,6 +200,7 @@ def build_pipeline() -> (
     graph.add_node("policy_retrieval", _run_policy_retrieval)
     graph.add_node("join", _run_join)
     graph.add_node("adjudication", _run_adjudication)
+    graph.add_node("request_info", _run_request_info)
     graph.add_node("early_escalation", _run_early_escalation)
     graph.add_node("human_escalation", _run_human_escalation)
 
@@ -182,7 +208,7 @@ def build_pipeline() -> (
     graph.add_conditional_edges(
         "intake",
         _after_intake,
-        ["early_escalation", "fraud_risk", "policy_retrieval"],
+        ["request_info", "early_escalation", "fraud_risk", "policy_retrieval"],
     )
     graph.add_edge(["fraud_risk", "policy_retrieval"], "join")
     graph.add_conditional_edges(
@@ -193,6 +219,7 @@ def build_pipeline() -> (
         _after_adjudication,
         ["early_escalation", "human_escalation", END],
     )
+    graph.add_edge("request_info", END)
     graph.add_edge("early_escalation", END)
     graph.add_edge("human_escalation", END)
 

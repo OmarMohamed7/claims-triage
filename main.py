@@ -118,14 +118,20 @@ def submit_claim(request: Request, body: ClaimRequest):
         and body.model not in config.models.llm_choices
     ):
         raise HTTPException(status_code=400, detail=f"Model not allowed: {body.model}")
+    raw_text = body.raw_text
+    if body.clarification_answer:
+        raw_text += f"\n\nAdditional information from claimant: {body.clarification_answer}"
     submission = ClaimSubmission(
         submission_id=uuid4().hex,
-        raw_text=body.raw_text,
+        raw_text=raw_text,
         policy_number=body.policy_number,
     )
     result = request.app.state.pipeline.invoke(
         PipelineState(
-            submission=submission, model=body.model, custom_llm=body.custom_llm
+            submission=submission,
+            model=body.model,
+            custom_llm=body.custom_llm,
+            clarified=bool(body.clarification_answer),
         )
     )
     state = PipelineState(**result)

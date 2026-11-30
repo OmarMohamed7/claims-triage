@@ -1,0 +1,536 @@
+{
+  "n": 12,
+  "loop_triggered_rate": 0.75,
+  "correct_before_rate": 0.16666666666666666,
+  "correct_after_rate": 1.0,
+  "rows": [
+    {
+      "id": "ex-08",
+      "answer": "My name is Jim Hale. It happened on 2026-02-10. The repair cost is $1,400.",
+      "expected": {
+        "claimant_name": "Jim Hale",
+        "incident_date": "2026-02-10",
+        "claimed_amount": 1400
+      },
+      "error": null,
+      "questions_asked": [
+        "What is your full name?",
+        "What dollar amount are you claiming?",
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": false,
+          "incident_date": false,
+          "claimed_amount": false
+        },
+        "extracted": {
+          "claimant_name": null,
+          "incident_date": null,
+          "claimed_amount": null
+        },
+        "still_missing": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "jim hale",
+          "incident_date": "2026-02-10",
+          "claimed_amount": 1400.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "ex-09",
+      "answer": "I'm Lara Nash, the accident was on 2026-03-01 and the cost is $5,000.",
+      "expected": {
+        "claimant_name": "Lara Nash",
+        "incident_date": "2026-03-01",
+        "claimed_amount": 5000
+      },
+      "error": null,
+      "questions_asked": [
+        "What is your full name?",
+        "What dollar amount are you claiming?",
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": false,
+          "incident_date": false,
+          "claimed_amount": false
+        },
+        "extracted": {
+          "claimant_name": null,
+          "incident_date": null,
+          "claimed_amount": null
+        },
+        "still_missing": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "lara nash",
+          "incident_date": "2026-03-01",
+          "claimed_amount": 5000.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "ex-10",
+      "answer": "The repair quote is $2,800.",
+      "expected": {
+        "claimant_name": "Omar Said",
+        "incident_date": "2026-09-03",
+        "claimed_amount": 2800
+      },
+      "error": null,
+      "questions_asked": [
+        "What dollar amount are you claiming?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": false
+        },
+        "extracted": {
+          "claimant_name": "omar said",
+          "incident_date": "2026-09-03",
+          "claimed_amount": null
+        },
+        "still_missing": [
+          "claimed_amount"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "omar said",
+          "incident_date": "2026-09-03",
+          "claimed_amount": 2800.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "ex-12",
+      "answer": "It was 2025-12-13.",
+      "expected": {
+        "claimant_name": "David Okafor",
+        "incident_date": "2025-12-13",
+        "claimed_amount": 1200
+      },
+      "error": null,
+      "questions_asked": [
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": false,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "david okafor",
+          "incident_date": null,
+          "claimed_amount": 1200.0
+        },
+        "still_missing": [
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "david okafor",
+          "incident_date": "2025-12-13",
+          "claimed_amount": 1200.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "ex-19",
+      "answer": "I'm Ken Boyd, the damage happened on 2026-04-01 and costs $3,300.",
+      "expected": {
+        "claimant_name": "Ken Boyd",
+        "incident_date": "2026-04-01",
+        "claimed_amount": 3300
+      },
+      "error": null,
+      "questions_asked": [
+        "What is your full name?",
+        "What dollar amount are you claiming?",
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": false,
+          "incident_date": false,
+          "claimed_amount": false
+        },
+        "extracted": {
+          "claimant_name": null,
+          "incident_date": null,
+          "claimed_amount": null
+        },
+        "still_missing": [
+          "claimant_name",
+          "claimed_amount",
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "ken boyd",
+          "incident_date": "2026-04-01",
+          "claimed_amount": 3300.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "hd-05",
+      "answer": "The accident was on 4 March 2026.",
+      "expected": {
+        "claimant_name": "Victor Ng",
+        "incident_date": "2026-03-04",
+        "claimed_amount": 3400
+      },
+      "error": null,
+      "questions_asked": [],
+      "loop_triggered": false,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "victor ng",
+          "incident_date": "2026-03-04",
+          "claimed_amount": 3400.0
+        },
+        "still_missing": []
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "victor ng",
+          "incident_date": "2026-03-04",
+          "claimed_amount": 3400.0
+        },
+        "still_missing": []
+      },
+      "correct_before": true,
+      "correct_after": true
+    },
+    {
+      "id": "hd-06",
+      "answer": "It was May 5, 2026.",
+      "expected": {
+        "claimant_name": "Lena Fox",
+        "incident_date": "2026-05-05",
+        "claimed_amount": 1900
+      },
+      "error": null,
+      "questions_asked": [
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": false,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "lena fox",
+          "incident_date": null,
+          "claimed_amount": 1900.0
+        },
+        "still_missing": [
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "lena fox",
+          "incident_date": "2026-05-05",
+          "claimed_amount": 1900.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "hd-07",
+      "answer": "The storm was on March 3, 2026.",
+      "expected": {
+        "claimant_name": "Sam Ortiz",
+        "incident_date": "2026-03-03",
+        "claimed_amount": 6000
+      },
+      "error": null,
+      "questions_asked": [
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": false,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "sam ortiz",
+          "incident_date": null,
+          "claimed_amount": 6000.0
+        },
+        "still_missing": [
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "sam ortiz",
+          "incident_date": "2026-03-03",
+          "claimed_amount": 6000.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "hd-08",
+      "answer": "The final estimate is $2,600.",
+      "expected": {
+        "claimant_name": "Nora Webb",
+        "incident_date": "2026-07-07",
+        "claimed_amount": 2600
+      },
+      "error": null,
+      "questions_asked": [
+        "What dollar amount are you claiming?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": false
+        },
+        "extracted": {
+          "claimant_name": "nora webb",
+          "incident_date": "2026-07-07",
+          "claimed_amount": null
+        },
+        "still_missing": [
+          "claimed_amount"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "nora webb",
+          "incident_date": "2026-07-07",
+          "claimed_amount": 2600.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "hx-11",
+      "answer": "My full name is Pedro Alvarez.",
+      "expected": {
+        "claimant_name": "Pedro Alvarez",
+        "incident_date": "2026-03-22",
+        "claimed_amount": 3000
+      },
+      "error": null,
+      "questions_asked": [],
+      "loop_triggered": false,
+      "before": {
+        "fields": {
+          "claimant_name": false,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "pedro",
+          "incident_date": "2026-03-22",
+          "claimed_amount": 3000.0
+        },
+        "still_missing": []
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "pedro alvarez",
+          "incident_date": "2026-03-22",
+          "claimed_amount": 3000.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "hx-12",
+      "answer": "The accident was on 2026-10-17.",
+      "expected": {
+        "claimant_name": "Kofi Mensah",
+        "incident_date": "2026-10-17",
+        "claimed_amount": 3980
+      },
+      "error": null,
+      "questions_asked": [
+        "On what exact date did the incident happen (YYYY-MM-DD)?"
+      ],
+      "loop_triggered": true,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": false,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "kofi mensah",
+          "incident_date": null,
+          "claimed_amount": 3980.0
+        },
+        "still_missing": [
+          "incident_date"
+        ]
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "kofi mensah",
+          "incident_date": "2026-10-17",
+          "claimed_amount": 3980.0
+        },
+        "still_missing": []
+      },
+      "correct_before": false,
+      "correct_after": true
+    },
+    {
+      "id": "hx-13",
+      "answer": "The leak started on 2026-03-01; please use that as the incident date.",
+      "expected": {
+        "claimant_name": "Ines Duarte",
+        "incident_date": "2026-03-01",
+        "claimed_amount": 7800
+      },
+      "error": null,
+      "questions_asked": [],
+      "loop_triggered": false,
+      "before": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "ines duarte",
+          "incident_date": "2026-03-01",
+          "claimed_amount": 7800.0
+        },
+        "still_missing": []
+      },
+      "after": {
+        "fields": {
+          "claimant_name": true,
+          "incident_date": true,
+          "claimed_amount": true
+        },
+        "extracted": {
+          "claimant_name": "ines duarte",
+          "incident_date": "2026-03-01",
+          "claimed_amount": 7800.0
+        },
+        "still_missing": []
+      },
+      "correct_before": true,
+      "correct_after": true
+    }
+  ]
+}

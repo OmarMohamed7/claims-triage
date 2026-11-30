@@ -88,6 +88,7 @@ class ClaimRequest(BaseModel):
     policy_number: Optional[str] = None
     model: Optional[str] = None
     custom_llm: Optional[CustomLLM] = None
+    clarification_answer: Optional[str] = None
 
 
 # ---------------------------------------------------------------------------
@@ -270,5 +271,7 @@ class PipelineState(BaseModel):
     decision: Optional[AdjudicationDecision] = None
     escalation_packet: Optional[EscalationPacket] = None
     human_outcome: Optional[HumanReviewOutcome] = None
+    clarified: bool = False
+    clarification_questions: list[str] = Field(default_factory=list)
     errors: Annotated[list[str], operator.add] = Field(default_factory=list)
     logs: Annotated[list[str], operator.add] = Field(default_factory=list)

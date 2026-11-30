@@ -169,3 +169,37 @@ def test_logs_record_failure_with_message(patched):
     assert logs[0].startswith("intake: failed after")
     assert "bad json" in logs[0]
     assert any(line.startswith("early_escalation: ok") for line in logs)
+
+
+def test_missing_required_fields_asks_claimant_instead_of_escalating(patched):
+    patched.setattr(
+        graph,
+        "extract_claim",
+        lambda s: ExtractedClaim(
+            submission_id="s1",
+            extraction_confidence=0.3,
+            missing_fields=["incident_date", "claimed_amount"],
+        ),
+    )
+    result = _run()
+    assert len(result["clarification_questions"]) == 2
+    assert result.get("decision") is None
+    assert result.get("escalation_packet") is None
+
+
+def test_still_missing_after_clarification_escalates(patched):
+    patched.setattr(
+        graph,
+        "extract_claim",
+        lambda s: ExtractedClaim(
+            submission_id="s1", extraction_confidence=0.3, missing_fields=["incident_date"]
+        ),
+    )
+    submission = ClaimSubmission(submission_id="s1", raw_text="x")
+    result = graph.build_pipeline().invoke(
+        PipelineState(submission=submission, clarified=True)
+    )
+    assert result["clarification_questions"] == []
+    assert result["decision"].escalation_reasons == [
+        EscalationReason.LOW_CONFIDENCE_EXTRACTION
+    ]
