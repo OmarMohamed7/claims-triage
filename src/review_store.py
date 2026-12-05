@@ -13,8 +13,9 @@ class ReviewStore:
     def __init__(self, sqlite_path: str, database_url: str = ""):
         self._postgres = bool(database_url)
         self._lock = threading.Lock()
+        self._database_url = database_url
         if self._postgres:
-            self._conn = psycopg.connect(database_url, autocommit=True, prepare_threshold=None)
+            self._conn = self._connect()
             created = "TIMESTAMPTZ DEFAULT now()"
         else:
             Path(sqlite_path).parent.mkdir(parents=True, exist_ok=True)
@@ -26,16 +27,22 @@ class ReviewStore:
             f"status TEXT NOT NULL, outcome TEXT, created_at {created})"
         )
 
+    def _connect(self):
+        return psycopg.connect(self._database_url, autocommit=True, prepare_threshold=None)
+
+    def _execute(self, query: str, params: tuple):
+        cursor = self._conn.execute(query, params)
+        return cursor.fetchall() if cursor.description else cursor.rowcount
+
     def _run(self, query: str, params: tuple = ()):
         if self._postgres:
             query = query.replace("?", "%s")
         with self._lock:
             try:
-                cursor = self._conn.execute(query, params)
-                return cursor.fetchall() if cursor.description else cursor.rowcount
+                return self._execute(query, params)
             except psycopg.OperationalError:
-                self._conn = psycopg.connect(self._conn.info.dsn, autocommit=True, prepare_threshold=None)
-                raise
+                self._conn = self._connect()
+                return self._execute(query, params)
 
     def add(self, packet: EscalationPacket) -> None:
         self._run(

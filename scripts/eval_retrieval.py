@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 
 from src.agents.policy_retrieval import load_index, retrieve_policy
@@ -6,6 +7,19 @@ from src.schemas import ExtractedClaim
 
 CASES_PATH = Path("data/eval/retrieval_cases.json")
 OUT_PATH = Path("data/eval/retrieval_last_run.json")
+K_VALUES = (1, 3, 5)
+AT_K_METRICS = tuple(f"{m}@{k}" for m in ("recall", "precision", "ndcg") for k in K_VALUES)
+
+
+def metrics_at_k(hits: list[bool], total_relevant: int, k: int) -> dict:
+    found = min(sum(hits[:k]), total_relevant)
+    dcg = sum(hit / math.log2(rank + 1) for rank, hit in enumerate(hits[:k], start=1))
+    ideal = sum(1 / math.log2(rank + 1) for rank in range(1, min(total_relevant, k) + 1))
+    return {
+        f"recall@{k}": found / total_relevant,
+        f"precision@{k}": sum(hits[:k]) / k,
+        f"ndcg@{k}": dcg / ideal,
+    }
 
 
 def evaluate(cases: list[dict]) -> dict:
@@ -37,6 +51,7 @@ def evaluate(cases: list[dict]) -> dict:
                 "coverage_correct": result.is_covered == case["expected_is_covered"],
                 "returned": [f"{c.document_id}::{c.section}" for c in clauses],
                 "expected": f"{target[0]}::{target[1]}",
+                **{name: value for k in K_VALUES for name, value in metrics_at_k(hits, total_relevant, k).items()},
             }
         )
     n = len(rows)
@@ -48,6 +63,7 @@ def evaluate(cases: list[dict]) -> dict:
         "context_recall": sum(r["recall"] for r in rows) / n,
         "mrr": sum(r["reciprocal_rank"] for r in rows) / n,
         "coverage_accuracy": sum(r["coverage_correct"] for r in rows) / n,
+        **{name: sum(r[name] for r in rows) / n for name in AT_K_METRICS},
         "rows": rows,
     }
 
@@ -62,6 +78,7 @@ def main() -> None:
         "context_recall",
         "mrr",
         "coverage_accuracy",
+        *AT_K_METRICS,
     ):
         print(f"{name:20s} {summary[name]:.3f}")
     failures = [

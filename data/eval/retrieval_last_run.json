@@ -1,0 +1,374 @@
+{
+  "n": 24,
+  "doc_hit_at_1": 0.9583333333333334,
+  "clause_hit_at_1": 0.7083333333333334,
+  "context_precision": 0.35555555555555557,
+  "context_recall": 0.9583333333333334,
+  "mrr": 0.8159722222222222,
+  "coverage_accuracy": 0.625,
+  "rows": [
+    {
+      "id": "auto_collision-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-COLLISION-01::Coverage",
+        "POLICY-OTHER-01::Coverage",
+        "POLICY-AUTO-COMPREHENSIVE-01::Coverage"
+      ],
+      "expected": "POLICY-AUTO-COLLISION-01::Coverage"
+    },
+    {
+      "id": "auto_collision-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-AUTO-COLLISION-01::Coverage",
+        "POLICY-OTHER-01::Coverage",
+        "POLICY-AUTO-COMPREHENSIVE-01::Coverage",
+        "POLICY-AUTO-COLLISION-01::Exclusions"
+      ],
+      "expected": "POLICY-AUTO-COLLISION-01::Coverage"
+    },
+    {
+      "id": "auto_collision-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-COLLISION-01::Exclusions",
+        "POLICY-AUTO-COLLISION-01::Coverage"
+      ],
+      "expected": "POLICY-AUTO-COLLISION-01::Exclusions"
+    },
+    {
+      "id": "auto_theft-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": false,
+      "precision": 0.0,
+      "recall": 0.0,
+      "reciprocal_rank": 0.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-THEFT-01::Claim Filing Requirements",
+        "POLICY-PROPERTY-THEFT-01::Claim Filing Requirements",
+        "POLICY-AUTO-THEFT-01::Exclusions"
+      ],
+      "expected": "POLICY-AUTO-THEFT-01::Coverage"
+    },
+    {
+      "id": "auto_theft-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-THEFT-01::Coverage",
+        "POLICY-PROPERTY-THEFT-01::Coverage",
+        "POLICY-AUTO-THEFT-01::Exclusions"
+      ],
+      "expected": "POLICY-AUTO-THEFT-01::Coverage"
+    },
+    {
+      "id": "auto_theft-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-THEFT-01::Exclusions",
+        "POLICY-AUTO-THEFT-01::Coverage"
+      ],
+      "expected": "POLICY-AUTO-THEFT-01::Exclusions"
+    },
+    {
+      "id": "auto_comprehensive-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-COMPREHENSIVE-01::Coverage",
+        "POLICY-OTHER-01::Coverage",
+        "POLICY-AUTO-COMPREHENSIVE-01::Claim Filing Requirements",
+        "POLICY-AUTO-RENTAL-01::Coverage"
+      ],
+      "expected": "POLICY-AUTO-COMPREHENSIVE-01::Coverage"
+    },
+    {
+      "id": "auto_comprehensive-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-COMPREHENSIVE-01::Coverage",
+        "POLICY-AUTO-COLLISION-01::Exclusions"
+      ],
+      "expected": "POLICY-AUTO-COMPREHENSIVE-01::Coverage"
+    },
+    {
+      "id": "auto_comprehensive-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-AUTO-COMPREHENSIVE-01::Exclusions",
+        "POLICY-PROPERTY-EQUIPMENT-01::Exclusions",
+        "POLICY-AUTO-COMPREHENSIVE-01::Coverage"
+      ],
+      "expected": "POLICY-AUTO-COMPREHENSIVE-01::Exclusions"
+    },
+    {
+      "id": "property_fire-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": false,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-PROPERTY-FIRE-01::Exclusions",
+        "POLICY-PROPERTY-FIRE-01::Coverage"
+      ],
+      "expected": "POLICY-PROPERTY-FIRE-01::Coverage"
+    },
+    {
+      "id": "property_fire-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": false,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-PROPERTY-FIRE-01::Exclusions",
+        "POLICY-PROPERTY-FIRE-01::Coverage",
+        "POLICY-PROPERTY-FIRE-01::Claim Filing Requirements",
+        "POLICY-OTHER-01::Coverage"
+      ],
+      "expected": "POLICY-PROPERTY-FIRE-01::Coverage"
+    },
+    {
+      "id": "property_fire-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-PROPERTY-FIRE-01::Exclusions",
+        "POLICY-PROPERTY-FIRE-01::Claim Filing Requirements",
+        "POLICY-PROPERTY-FIRE-01::Coverage",
+        "POLICY-PROPERTY-LIVING-01::Deductible & Limits"
+      ],
+      "expected": "POLICY-PROPERTY-FIRE-01::Exclusions"
+    },
+    {
+      "id": "property_theft-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-PROPERTY-THEFT-01::Coverage",
+        "POLICY-AUTO-THEFT-01::Coverage",
+        "POLICY-PROPERTY-THEFT-01::Exclusions",
+        "POLICY-PROPERTY-THEFT-01::Claim Filing Requirements"
+      ],
+      "expected": "POLICY-PROPERTY-THEFT-01::Coverage"
+    },
+    {
+      "id": "property_theft-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": false,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 0.25,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-PROPERTY-THEFT-01::Claim Filing Requirements",
+        "POLICY-AUTO-THEFT-01::Coverage",
+        "POLICY-AUTO-THEFT-01::Exclusions",
+        "POLICY-PROPERTY-THEFT-01::Coverage"
+      ],
+      "expected": "POLICY-PROPERTY-THEFT-01::Coverage"
+    },
+    {
+      "id": "property_theft-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-PROPERTY-THEFT-01::Exclusions",
+        "POLICY-PROPERTY-THEFT-01::Coverage",
+        "POLICY-AUTO-THEFT-01::Coverage"
+      ],
+      "expected": "POLICY-PROPERTY-THEFT-01::Exclusions"
+    },
+    {
+      "id": "property_water-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-PROPERTY-WATER-01::Coverage",
+        "POLICY-PROPERTY-WATER-01::Exclusions",
+        "POLICY-PROPERTY-SEWER-01::Coverage",
+        "POLICY-PROPERTY-SEWER-01::Exclusions"
+      ],
+      "expected": "POLICY-PROPERTY-WATER-01::Coverage"
+    },
+    {
+      "id": "property_water-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-PROPERTY-WATER-01::Coverage",
+        "POLICY-PROPERTY-WATER-01::Exclusions",
+        "POLICY-PROPERTY-SEWER-01::Exclusions",
+        "POLICY-PROPERTY-SEWER-01::Coverage"
+      ],
+      "expected": "POLICY-PROPERTY-WATER-01::Coverage"
+    },
+    {
+      "id": "property_water-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": false,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-PROPERTY-WATER-01::Claim Filing Requirements",
+        "POLICY-PROPERTY-WATER-01::Exclusions",
+        "POLICY-PROPERTY-WATER-01::Coverage",
+        "POLICY-PROPERTY-SEWER-01::Exclusions"
+      ],
+      "expected": "POLICY-PROPERTY-WATER-01::Exclusions"
+    },
+    {
+      "id": "liability-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": false,
+      "precision": 0.25,
+      "recall": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-LIABILITY-01::Exclusions",
+        "POLICY-LIABILITY-01::Deductible & Limits",
+        "POLICY-LIABILITY-01::Coverage",
+        "POLICY-PROPERTY-WATER-01::Claim Filing Requirements"
+      ],
+      "expected": "POLICY-LIABILITY-01::Coverage"
+    },
+    {
+      "id": "liability-2",
+      "doc_hit_at_1": false,
+      "clause_hit_at_1": false,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-AUTO-COLLISION-01::Coverage",
+        "POLICY-LIABILITY-01::Coverage"
+      ],
+      "expected": "POLICY-LIABILITY-01::Coverage"
+    },
+    {
+      "id": "liability-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": true,
+      "returned": [
+        "POLICY-LIABILITY-01::Exclusions",
+        "POLICY-LIABILITY-01::Deductible & Limits"
+      ],
+      "expected": "POLICY-LIABILITY-01::Exclusions"
+    },
+    {
+      "id": "other-1",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.5,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-OTHER-01::Coverage",
+        "POLICY-OTHER-01::Exclusions"
+      ],
+      "expected": "POLICY-OTHER-01::Coverage"
+    },
+    {
+      "id": "other-2",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 1.0,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-OTHER-01::Exclusions"
+      ],
+      "expected": "POLICY-OTHER-01::Exclusions"
+    },
+    {
+      "id": "other-3",
+      "doc_hit_at_1": true,
+      "clause_hit_at_1": true,
+      "precision": 0.2,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "coverage_correct": false,
+      "returned": [
+        "POLICY-OTHER-01::Coverage",
+        "POLICY-OTHER-01::Exclusions",
+        "POLICY-OTHER-01::Deductible & Limits",
+        "POLICY-OTHER-01::Claim Filing Requirements",
+        "POLICY-AUTO-THEFT-01::Coverage"
+      ],
+      "expected": "POLICY-OTHER-01::Coverage"
+    }
+  ]
+}
